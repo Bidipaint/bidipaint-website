@@ -27,8 +27,8 @@ const T = {
     galEy: 'Công trình',
     galH: 'Sàn và kết cấu sơn BiDiPaint',
     gallery: [
-      ['img/san-epoxy.jpg', 'Sàn nhà xưởng sơn epoxy màu xanh đang thi công', 'Thi công sơn epoxy sàn nhà xưởng.'],
-      ['img/san-xanh-sach.jpg', 'Sàn nhà xưởng hoàn thiện bằng sơn epoxy xanh lá', 'Sàn epoxy hoàn thiện, phân làn bằng màu.'],
+      ['img/san-epoxy.jpg', 'Sàn nhà xưởng đang thi công sơn epoxy tự phẳng màu xanh', 'Thi công Sơn Epoxy Sàn tự phẳng.'],
+      ['img/san-xanh-sach.jpg', 'Sàn nhà xưởng sơn epoxy xanh lá, thi công bằng phương pháp lăn', 'Thi công Sơn Epoxy bằng phương pháp lăn.'],
       ['img/son-1k-khung.jpg', 'Lon sơn đa năng 1K cho vật liệu mạ kẽm', 'Sơn kẽm đa năng 1K cho vật liệu mạ kẽm.'],
     ],
     certEy: 'Chứng nhận',
@@ -39,7 +39,9 @@ const T = {
     certMore: 'Xem tất cả chứng nhận',
     ctaH: 'Nhận đề xuất hệ sơn cho công trình',
     ctaP: 'Gửi loại bề mặt, diện tích và môi trường sử dụng. Chúng tôi sẽ đề xuất hệ sơn kèm tài liệu kỹ thuật.',
-    ctaAlt: 'Sàn nhà xưởng hoàn thiện bằng sơn epoxy xanh lá',
+    ctaEyebrow: 'Sơn gỗ · Công nghiệp · Tàu biển',
+    ctaAltMobile: 'Ảnh minh họa đại sứ cá heo BiDiPaint cầm súng phun sơn, giơ ngón tay cái',
+    ctaAlt: 'Ảnh minh họa đại sứ cá heo BiDiPaint phun dải sơn nhiều màu lên đồ gỗ, khung thép và tàu biển',
   },
   en: {
     title: 'Industrial and architectural coatings',
@@ -59,8 +61,8 @@ const T = {
     galEy: 'Projects',
     galH: 'Floors and structures finished with BiDiPaint',
     gallery: [
-      ['img/san-epoxy.jpg', 'Factory floor being coated with green epoxy', 'Applying epoxy to a factory floor.'],
-      ['img/san-xanh-sach.jpg', 'Factory floor finished in green epoxy', 'Finished epoxy floor with colour-coded lanes.'],
+      ['img/san-epoxy.jpg', 'Factory floor being coated with green self-levelling epoxy', 'Applying self-levelling epoxy floor coating.'],
+      ['img/san-xanh-sach.jpg', 'Factory floor in green epoxy, applied by roller', 'Epoxy coating applied by roller.'],
       ['img/son-1k-khung.jpg', 'Can of 1K multi-purpose coating for galvanised materials', '1K multi-purpose coating for galvanised materials.'],
     ],
     certEy: 'Certification',
@@ -71,7 +73,9 @@ const T = {
     certMore: 'See all certificates',
     ctaH: 'Get a coating proposal for your project',
     ctaP: 'Send the substrate, area and end-use environment. We will propose a system with technical documents.',
-    ctaAlt: 'Factory floor finished in green epoxy',
+    ctaEyebrow: 'Wood · Industrial · Marine',
+    ctaAltMobile: 'Illustration of the BiDiPaint dolphin mascot holding a spray gun and giving a thumbs-up',
+    ctaAlt: 'Illustration of the BiDiPaint dolphin mascot spraying a rainbow of paint over wooden furniture, a steel frame and a ship',
   },
 }[lang];
 ---
@@ -114,5 +118,5 @@ const T = {
     </div>
   </section>
 
-  <CtaBand lang={lang} title={T.ctaH} text={T.ctaP} image="img/san-xanh-sach.jpg" imageAlt={T.ctaAlt} />
+  <CtaBand lang={lang} title={T.ctaH} text={T.ctaP} image="ai/dai-su-ca-heo-banner.jpg" imageAlt={T.ctaAlt} eyebrow={T.ctaEyebrow} mobileImage="ai/dai-su-ca-heo-tach-nen.png" mobileAlt={T.ctaAltMobile} feature />
 </Base>

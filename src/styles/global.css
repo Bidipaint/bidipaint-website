@@ -393,6 +393,31 @@ td.code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-
 .cta__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cta__body { padding: clamp(32px, 5vw, 64px); }
 .cta__body p { color: var(--ink-muted); margin-top: var(--space-md); max-width: 52ch; }
+/* Khối liên hệ nổi bật: ảnh đại sứ cá heo trải ngang, nền xanh đêm liền với ảnh */
+.cta.cta--feature { grid-template-columns: 1fr; background: #021743; color: var(--on-deep); }
+.cta--feature .cta__media { min-height: 0; aspect-ratio: 3 / 2; }
+.cta--feature .cta__media img { object-position: 4% 50%; }
+.cta--feature .cta__media::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(180deg, rgba(2,23,67,0) 0%, #021743 100%); pointer-events: none; }
+.cta--feature .cta__body { position: relative; padding-top: var(--space-lg); }
+.cta--feature .cta__body h2 { color: var(--on-deep); }
+/* Điện thoại: chỉ hiện đại sứ cá heo (ảnh tách nền), ẩn ảnh ngang */
+.cta__media-mobile { display: none; }
+@media (max-width: 899px) {
+  .cta--feature:has(.cta__media-mobile) .cta__media { display: none; }
+  .cta--feature .cta__media-mobile { display: block; padding: var(--space-xl) var(--space-lg) 0; background: radial-gradient(60% 55% at 50% 55%, rgba(60,120,220,.38) 0%, rgba(2,23,67,0) 100%); }
+  .cta--feature .cta__media-mobile img { display: block; width: min(72%, 300px); height: auto; margin-inline: auto; }
+}
+.cta--feature .cta__body p:not(.eyebrow) { color: var(--on-deep-muted); }
+.cta--feature .cta__head .eyebrow { margin: 0 0 var(--space-sm); }
+@media (min-width: 900px) {
+  .cta--feature .cta__media { aspect-ratio: 3020 / 1196; }
+  .cta--feature .cta__media img { object-position: 50% 50%; }
+  .cta--feature .cta__media::after { height: 38%; }
+  .cta--feature .cta__body { margin-top: -72px; padding-top: 0; display: grid; grid-template-columns: 1fr 1.1fr; column-gap: var(--space-2xl); align-items: end; }
+  .cta--feature .cta__head { grid-row: span 2; align-self: start; }
+  .cta--feature .cta__body > p { margin-top: 0; }
+  .cta--feature .cta__body h2 { font-size: clamp(32px, 3.2vw, 44px); }
+}
 
 /* ---------- Video ---------- */
 .film { width: 100%; border-radius: var(--radius-md); background: #000; aspect-ratio: 16 / 9; }

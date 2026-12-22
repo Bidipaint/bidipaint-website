@@ -1,16 +1,20 @@
 ---
 import Img from './Img.astro';
 import { UI, CONTACT, type Lang } from '../i18n/site';
-interface Props { lang: Lang; title: string; text: string; image: string; imageAlt: string }
-const { lang, title, text, image, imageAlt } = Astro.props;
+interface Props { lang: Lang; title: string; text: string; image: string; imageAlt: string; feature?: boolean; eyebrow?: string; mobileImage?: string; mobileAlt?: string }
+const { lang, title, text, image, imageAlt, feature = false, eyebrow, mobileImage, mobileAlt } = Astro.props;
 const t = UI[lang];
 ---
 <section class="section">
   <div class="container">
-    <div class="cta">
-      <div class="cta__media"><Img src={image} alt={imageAlt} sizes="(min-width: 900px) 45vw, 100vw" /></div>
+    <div class:list={['cta', { 'cta--feature on-deep': feature }]}>
+      <div class="cta__media"><Img src={image} alt={imageAlt} sizes={feature ? '(min-width: 1280px) 1200px, 100vw' : '(min-width: 900px) 45vw, 100vw'} widths={feature ? [640, 1000, 1400, 2000, 2400] : undefined} /></div>
+      {mobileImage && <div class="cta__media-mobile"><Img src={mobileImage} alt={mobileAlt ?? imageAlt} sizes="(max-width: 899px) 70vw, 1px" widths={[320, 480, 640]} /></div>}
       <div class="cta__body">
-        <h2>{title}</h2>
+        <div class="cta__head">
+          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+          <h2>{title}</h2>
+        </div>
         <p>{text}</p>
         <div class="actions">
           <a class="btn btn--primary" href={CONTACT.hotlineHref}>{t.callTech} {CONTACT.hotline}</a>
