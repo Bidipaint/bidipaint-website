@@ -1,0 +1,180 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { href, UI, type Lang } from '../i18n/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = UI[lang];
+
+const T = {
+  vi: {
+    title: 'Sơn gỗ nội thất và ngoại thất',
+    desc: 'Hệ sơn gỗ BiDiPaint: PU, NC giả cổ, gốc nước, UV và epoxy cho nhà máy nội thất. Làm thẻ mẫu trên đúng loại gỗ và bám chuyền cùng nhà máy.',
+    eyebrow: 'Thế mạnh chính của BiDiPaint',
+    h1: 'Sơn Gỗ cao cấp - giữ được chiều sâu màu và làm nổi bật hiệu ứng vân gỗ',
+    lead: 'Sơn PU và NC giả cổ là sản phẩm chủ lực, dùng cho hàng nội thất xuất khẩu. Mã sản phẩm bắt đầu bằng BIDI-; bộ phận kỹ thuật gửi thông số đúng với mã bạn chọn.',
+    heroAlt: 'Ảnh minh họa sàn gỗ ngoài hiên với bộ bàn ghế gỗ lúc hoàng hôn',
+    sysEy: 'Hệ sơn',
+    sysH: 'Năm hệ sơn cho gỗ',
+    systems: [
+      ['PU', 'Sơn PU', 'Lót và phủ, loại trong và loại màu, cho hàng trong nhà và ngoài trời.'],
+      ['NC', 'Sơn NC', 'Lót và phủ cho hàng nội thất, có dòng dùng với glaze để tạo hiệu ứng giả cổ.'],
+      ['WB', 'Sơn gốc nước', 'Cho gỗ nội thất và ngoại thất, giảm phụ thuộc dung môi.'],
+      ['UV', 'Sơn UV', 'Cho chuyền sơn UV tự động.'],
+      ['EP', 'Epoxy', 'Cho gỗ và sản phẩm trang trí.'],
+    ],
+    figAlt: 'Kỹ sư BiDiPaint phun sơn tủ gỗ sồi trong buồng phun',
+    figCap: 'Kỹ sư BiDiPaint phun mẫu trên tủ gỗ sồi.',
+    puH: 'Chi tiết: lót trong PU',
+    puP: 'Các dòng lót trong, dùng cho hàng trong nhà và ngoài trời.',
+    puCols: ['Dòng', 'Mã', 'Dùng cho', 'Ưu điểm', 'Cần lưu ý'],
+    puRows: [
+      ['Standard', 'BIDI-PUL-CL-STD', 'Trong nhà', 'Nhanh khô, độ dày trung bình', 'Độ nhớt thấp'],
+      ['Conventional', 'BIDI-PUL-CL-COV', 'Trong nhà', 'Rất nhanh khô, dày lớp', 'Kháng dung môi kém hơn'],
+      ['Domestic', 'BIDI-PUL-CL-DMC', 'Trong nhà', 'Dày lớp', 'Ngả vàng nhiều hơn, chậm khô'],
+      ['Acrylic', 'BIDI-PUL-CL-EXT', 'Ngoài trời', 'Trong, rất chậm ngả vàng', 'Lớp mỏng hơn, chậm khô'],
+    ],
+    ncH: 'Chi tiết: lót trong NC',
+    ncP: 'Các dòng lót trong cho hàng nội thất giả cổ, có dòng đi với glaze.',
+    ncCols: ['Dòng', 'Mã', 'Dùng với glaze', 'Ưu điểm', 'Cần lưu ý'],
+    ncRows: [
+      ['HQ Glaze', 'BIDI-NCL-CL-GLC', 'Có', 'Trong, dày lớp', 'Ngả vàng'],
+      ['HQ Normal', 'BIDI-NCL-CL-NML', 'Không', 'Trong, nhanh khô, dày lớp', 'Không dùng cho quy trình có glaze'],
+      ['Lowcost', 'BIDI-NCL-CL-LCT', 'Có', 'Chi phí thấp', 'Màng sơn đục hơn'],
+    ],
+    tableLbl: 'Bảng so sánh',
+    colorsEy: 'Màu chuẩn',
+    colorsH: 'So sánh màu chuẩn trên Sồi, Ash, Cao su và Walnut',
+    colorsP: 'Bảng màu tương tác hiển thị 7 màu chuẩn qua 6 lớp thi công. Màu lớp cuối đối chiếu tấm mẫu thật trên đúng loại gỗ gốc.',
+    colorsCta: 'Mở bảng màu chuẩn',
+    stepAlt: 'Tấm mẫu công đoạn: phần trên là gỗ chưa sơn, các dải giữa để lộ từng lớp, phần dưới là bề mặt hoàn thiện màu óc chó',
+    layers: ['Gỗ chưa sơn', 'Từng lớp sơn, che lại theo bậc', 'Bề mặt hoàn thiện'],
+    lineEy: 'Trên chuyền',
+    lineH: 'Sơn BiDiPaint trên chuyền của nhà máy',
+    line: [
+      ['img/son-uv.jpg', 'Thùng sơn BiDiPaint cấp cho máy trên chuyền sơn UV', 'Sơn BiDiPaint trên chuyền sơn UV.'],
+      ['img/kythuat-tru-che.jpg', 'Kỹ sư BiDiPaint kiểm tra bề mặt sơn trên trụ gỗ sọc', 'Kỹ sư kiểm tra bề mặt sơn trên trụ gỗ sọc.'],
+      ['img/hero-soi.jpg', 'Tủ mặt sọc màu sồi sáng trên băng chuyền, thẻ mẫu đặt ở góc trái', 'Đối chiếu thẻ mẫu ngay trên băng chuyền.'],
+    ],
+    ctaH: 'Gửi màu mẫu, chúng tôi làm thẻ mẫu trên gỗ của bạn',
+    ctaP: 'Gửi mẫu màu hoặc hình ảnh sản phẩm, kèm loại gỗ và chuyền sơn đang dùng. Bộ phận kỹ thuật sẽ đề xuất hệ sơn.',
+    ctaAlt: 'Tủ ngăn kéo màu óc chó nâu đỏ, hai thẻ mẫu dựng dưới chân tủ để đối chiếu',
+  },
+  en: {
+    title: 'Interior and exterior wood coatings',
+    desc: 'BiDiPaint wood coating systems: PU, antique-effect NC, waterborne, UV and epoxy for furniture factories. Samples on your actual wood and engineers on your line.',
+    eyebrow: 'BiDiPaint’s core strength',
+    h1: 'Premium wood coatings - deep colour that brings out the beauty of the grain',
+    lead: 'PU and antique-effect NC are our flagship systems for export furniture. Product codes start with BIDI-; our technical team sends the data sheet for the exact code you choose.',
+    heroAlt: 'Illustration of a wooden deck with a wooden dining set at sunset',
+    sysEy: 'Systems',
+    sysH: 'Five coating systems for wood',
+    systems: [
+      ['PU', 'PU coatings', 'Sealers and topcoats, clear and pigmented, for indoor and outdoor furniture.'],
+      ['NC', 'NC coatings', 'Sealers and topcoats for furniture, including grades for glaze antique effects.'],
+      ['WB', 'Waterborne coatings', 'For interior and exterior wood, with less reliance on solvents.'],
+      ['UV', 'UV coatings', 'For automatic UV finishing lines.'],
+      ['EP', 'Epoxy', 'For wood and decorative products.'],
+    ],
+    figAlt: 'BiDiPaint engineer spraying an oak cabinet in a spray booth',
+    figCap: 'A BiDiPaint engineer spraying a sample on an oak cabinet.',
+    puH: 'Detail: clear PU sealers',
+    puP: 'Clear sealer grades for indoor and outdoor furniture.',
+    puCols: ['Grade', 'Code', 'Use', 'Strengths', 'Watch for'],
+    puRows: [
+      ['Standard', 'BIDI-PUL-CL-STD', 'Indoor', 'Fast drying, medium build', 'Low viscosity'],
+      ['Conventional', 'BIDI-PUL-CL-COV', 'Indoor', 'Very fast drying, high build', 'Lower solvent resistance'],
+      ['Domestic', 'BIDI-PUL-CL-DMC', 'Indoor', 'High build', 'More yellowing, slower drying'],
+      ['Acrylic', 'BIDI-PUL-CL-EXT', 'Outdoor', 'Clear, very slow yellowing', 'Thinner film, slower drying'],
+    ],
+    ncH: 'Detail: clear NC sealers',
+    ncP: 'Clear sealer grades for antique-effect furniture, including grades used with glaze.',
+    ncCols: ['Grade', 'Code', 'Use with glaze', 'Strengths', 'Watch for'],
+    ncRows: [
+      ['HQ Glaze', 'BIDI-NCL-CL-GLC', 'Yes', 'Clear, high build', 'Yellowing'],
+      ['HQ Normal', 'BIDI-NCL-CL-NML', 'No', 'Clear, fast drying, high build', 'Not for glaze processes'],
+      ['Lowcost', 'BIDI-NCL-CL-LCT', 'Yes', 'Low cost', 'Less clear film'],
+    ],
+    tableLbl: 'Comparison table',
+    colorsEy: 'Colour standards',
+    colorsH: 'Compare standard colours on oak, ash, rubber wood and walnut',
+    colorsP: 'The interactive chart shows 7 standard colours through 6 coats. The final coat is matched to a real sample panel on the colour’s original wood.',
+    colorsCta: 'Open colour standards',
+    stepAlt: 'Step panel: bare wood at the top, middle bands revealing each coat, finished walnut surface at the bottom',
+    layers: ['Bare wood', 'Each coat, masked in steps', 'Finished surface'],
+    lineEy: 'On the line',
+    lineH: 'BiDiPaint on our partners’ finishing lines',
+    line: [
+      ['img/son-uv.jpg', 'BiDiPaint drum feeding a machine on a UV finishing line', 'BiDiPaint on a UV finishing line.'],
+      ['img/kythuat-tru-che.jpg', 'BiDiPaint engineer checking the coated surface of a fluted wooden post', 'An engineer checks the finish on a fluted post.'],
+      ['img/hero-soi.jpg', 'Light oak fluted cabinet on the conveyor with a sample panel at its corner', 'Checking against the sample panel on the conveyor.'],
+    ],
+    ctaH: 'Send us a colour, we make the sample on your wood',
+    ctaP: 'Send a colour sample or product photo, with the wood species and finishing line you use. Our technical team will propose a coating system.',
+    ctaAlt: 'Red-brown walnut chest of drawers with two sample panels at its base for comparison',
+  },
+}[lang];
+const tops = [7, 28, 70];
+const tables = [[T.puH, T.puP, T.puCols, T.puRows], [T.ncH, T.ncP, T.ncCols, T.ncRows]] as const;
+---
+<Base lang={lang} route="wood" title={T.title} description={T.desc} theme="wood">
+  <PageHero lang={lang} eyebrow={T.eyebrow} title={T.h1} lead={T.lead} image="ai/go-ngoai-troi.png" imageAlt={T.heroAlt} soft crumbs={[{ label: u.nav.wood }]} />
+
+  <section class="section" aria-labelledby="sys-h">
+    <div class="container split split--top">
+      <div>
+        <p class="eyebrow">{T.sysEy}</p>
+        <h2 id="sys-h" class="mt-lg">{T.sysH}</h2>
+        <ul class="ticks mt-xl">
+          {T.systems.map(([, h, p]) => <li><strong>{h}:</strong> {p}</li>)}
+        </ul>
+      </div>
+      <figure class="figure"><Img src="img/kythuat-buongphun.jpg" alt={T.figAlt} sizes="(min-width: 900px) 45vw, 100vw" /><figcaption class="caption">{T.figCap}</figcaption></figure>
+    </div>
+  </section>
+
+  {tables.map(([h, p, cols, rows], i) => (
+    <section class:list={['section section--tight', { 'section--alt': i === 0 }]} aria-labelledby={`tb-${i}`}>
+      <div class="container">
+        <h2 id={`tb-${i}`} class="h3">{h}</h2>
+        <p class="caption mt-lg">{p}</p>
+        <div class="table-wrap mt-xl" tabindex="0" role="region" aria-label={`${T.tableLbl}: ${h}`}>
+          <table>
+            <thead><tr>{cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+            <tbody>
+              {rows.map((r) => <tr><th scope="row">{r[0]}</th><td class="code">{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{r[4]}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section section--deep on-deep" aria-labelledby="colors-h">
+    <div class="container split">
+      <figure class="layers">
+        <Img src="img/step-panel.jpg" alt={T.stepAlt} sizes="(min-width: 900px) 50vw, 100vw" />
+        <ul aria-hidden="true">{T.layers.map((l, i) => <li style={`top:${tops[i]}%`}>{l}</li>)}</ul>
+      </figure>
+      <div>
+        <p class="eyebrow">{T.colorsEy}</p>
+        <h2 id="colors-h" class="mt-lg">{T.colorsH}</h2>
+        <p class="lead">{T.colorsP}</p>
+        <div class="actions"><a class="btn btn--primary" href={href('colors', lang)}>{T.colorsCta}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="line-h">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">{T.lineEy}</p><h2 id="line-h">{T.lineH}</h2></div>
+      <div class="gallery">
+        {T.line.map(([src, alt, cap]) => <figure><Img src={src} alt={alt} sizes="(min-width: 1000px) 33vw, (min-width: 600px) 50vw, 100vw" widths={[480, 800]} /><figcaption class="caption">{cap}</figcaption></figure>)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} title={T.ctaH} text={T.ctaP} image="img/hero-ocho.jpg" imageAlt={T.ctaAlt} />
+</Base>

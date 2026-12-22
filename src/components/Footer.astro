@@ -1,0 +1,34 @@
+---
+import { UI, NAV_KEYS, CONTACT, href, type Lang } from '../i18n/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+---
+<footer class="site-footer" id="lien-he">
+  <div class="container">
+    <div class="foot">
+      <div class="foot__logo"><img src="/logo.jpg" width="900" height="1003" alt="BiDiPaint – Keep color ideas for life!" loading="lazy" /></div>
+      <div>
+        <p class="foot__name">{t.company}</p>
+        <dl>
+          <div><dt>{t.factory}</dt><dd>{t.factoryAddr}</dd></div>
+          <div><dt>{t.office}</dt><dd>{t.officeAddr}</dd></div>
+          <div><dt>{t.phoneLbl}</dt><dd><a href={CONTACT.phoneHref}>{CONTACT.phone}</a> · {t.hotlineLbl}: <a href={CONTACT.hotlineHref}>{CONTACT.hotline}</a></dd></div>
+          <div><dt>{t.emailLbl}</dt><dd><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd></div>
+        </dl>
+      </div>
+      <nav aria-label={t.footNav}>
+        <ul>
+          <li><a href={href('home', lang)}>{t.home}</a></li>
+          {NAV_KEYS.map((k) => <li><a href={href(k, lang)}>{t.nav[k]}</a></li>)}
+          <li><a href={CONTACT.zalo} rel="noopener">{t.chatZalo}</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="legal">{t.footNote} <em lang="en">Keep color ideas for life!</em></p>
+  </div>
+</footer>
+<div class="float-contact on-deep">
+  <a class="btn btn--gold" href={CONTACT.hotlineHref}>{t.call} {CONTACT.hotline}</a>
+  <a class="btn btn--secondary" href={CONTACT.zalo} rel="noopener">{t.chatZalo}</a>
+</div>

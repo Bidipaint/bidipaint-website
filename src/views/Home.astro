@@ -1,0 +1,235 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import StatBand from '../components/StatBand.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { href, CONTACT, UI, type Lang } from '../i18n/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = UI[lang];
+
+const T = {
+  vi: {
+    title: 'BiDiPaint | Sơn gỗ nội thất, sơn công nghiệp và sơn tàu biển',
+    desc: 'Công ty TNHH Sơn EXO Việt Nam sản xuất sơn BiDiPaint cho nhà máy nội thất gỗ, công trình công nghiệp và tàu biển. 100 kỹ sư sản phẩm đồng hành trên chuyền sơn.',
+    eyebrow: 'Nhà sản xuất sơn từ 2016',
+    h1: 'Sơn Gỗ cao cấp - từ ý tưởng mẫu phát triển chuyển giao và bám chuyền sản xuất',
+    lead: 'Công ty TNHH Sơn EXO Việt Nam sản xuất sơn BiDiPaint cho các nhà máy sản xuất đồ Gỗ Nội - Ngoại thất. Kỹ sư của chúng tôi làm mẫu, đứng chuyền và đối chiếu màu cùng nhà máy.',
+    cta1: 'Xem màu chuẩn trên vân gỗ',
+    cta2: 'Xem các hệ sơn gỗ',
+    heroAlt: 'Ảnh minh họa phòng khách nội thất gỗ óc chó nối ra hiên gỗ',
+    badgeT: 'ISO 9001:2015',
+    badge: 'Sản xuất và kinh doanh sơn. KenCert cấp, hiệu lực đến 23/08/2027.',
+    proofsH: 'Cách chúng tôi làm việc với nhà máy',
+    proofs: [
+      ['Làm mẫu trên đúng loại gỗ', 'Lên màu trên thẻ gỗ của chính nhà máy, cả mặt phẳng và mặt sọc, trước khi báo giá.'],
+      ['Bám chuyền cùng nhà máy', '100 kỹ sư sản phẩm hướng dẫn thợ phun và xử lý lỗi ngay tại chuyền sơn.'],
+      ['Kiểm định độc lập', 'Sơn alkyd đạt TCVN 5730:2020, sơn epoxy đạt TCVN 9014:2011, thử nghiệm thêm tại Bureau Veritas và TÜV.'],
+    ],
+    groupsEy: 'Sản phẩm',
+    groupsH: 'Ba nhóm sơn, trọng tâm là sơn gỗ',
+    groupsP: 'Mỗi hệ sơn được chọn theo bề mặt, môi trường sử dụng và chuyền sơn của nhà máy. Bộ phận kỹ thuật gửi thông số đúng mã sản phẩm.',
+    groups: [
+      { k: 'wood', img: 'img/chuyen-son.jpg', alt: 'Chuyền sơn nội thất với thùng sơn BiDiPaint đặt cạnh vị trí phun', ey: 'Thế mạnh chính', h: 'Sơn gỗ nội thất và ngoại thất', p: 'Hệ PU, NC giả cổ, gốc nước, UV và epoxy cho gỗ.' },
+      { k: 'industrial', img: 'img/san-epoxy.jpg', alt: 'Sàn nhà xưởng sơn epoxy màu xanh đang thi công', ey: 'Công trình', h: 'Sơn công nghiệp và dân dụng', p: 'Sơn dầu alkyd, sơn kẽm 1K, acrylic 2K và epoxy sàn.' },
+      { k: 'marine', img: 'img/tau.jpg', alt: 'Tàu cá sơn xanh và đỏ trên triền đà', ey: 'Kết cấu thép, vỏ tàu', h: 'Sơn bảo vệ kết cấu và tàu biển', p: 'Epoxy chống ăn mòn và sơn chống hà cho vỏ tàu.' },
+    ],
+    more: 'Xem chi tiết',
+    processEy: 'Quy trình',
+    processH: 'Một màu đi từ thẻ mẫu ra chuyền sản xuất qua 3 bước',
+    process: [
+      ['img/art-the.jpg', 'Hai thẻ mẫu màu óc chó, một mặt sọc và một mặt phẳng', 'Thẻ mẫu trình duyệt', 'Lên màu trên thẻ gỗ để khách xem trước màu và bề mặt. Thẻ đã duyệt là căn cứ cho các bước sau.'],
+      ['img/art-panel.jpg', 'Hai tấm mẫu công đoạn để lộ từng lớp sơn, thẻ mẫu đặt phía trước', 'Tấm mẫu công đoạn', 'Mỗi lớp sơn được che lại một phần, để quản đốc thấy bề mặt sau từng bước và duyệt quy trình.'],
+      ['img/art-doichieu.jpg', 'Thẻ mẫu ghi QC đặt cạnh sản phẩm trên băng chuyền', 'Bám chuyền sản xuất', 'Kỹ sư BiDiPaint đứng chuyền cùng nhà máy, đối chiếu thẻ mẫu trong suốt lô hàng.'],
+    ],
+    colorsEy: 'Công cụ chọn màu',
+    colorsH: 'Xem 7 màu chuẩn trên 4 loại gỗ',
+    colorsP: 'Chọn một màu chuẩn, đổi giữa Sồi, Ash, Cao su và Walnut để thấy cùng một màu ra sắc khác nhau thế nào. Mỗi màu hiển thị đủ 6 lớp thi công.',
+    colorsCta: 'Mở bảng màu chuẩn',
+    colorsAlt: 'Thẻ mẫu sơn màu pigment phủ kín vân gỗ',
+    caseEy: 'Dự án tiêu biểu',
+    caseH: 'Dự án thực tế màu Walnut được triển khai',
+    caseP: 'Màu óc chó trên sản phẩm nội thất, thực hiện cùng một nhà máy đối tác. Tấm mẫu công đoạn giúp quản đốc duyệt từng bước trước khi sản xuất hàng loạt.',
+    caseCta: 'Xem quy trình dự án',
+    layers: ['Gỗ chưa sơn', 'Từng lớp sơn, che lại theo bậc', 'Bề mặt hoàn thiện'],
+    layersAlt: 'Tấm mẫu công đoạn: phần trên là gỗ chưa sơn, các dải giữa để lộ từng lớp, phần dưới là bề mặt hoàn thiện màu óc chó',
+    labEy: 'Chứng nhận',
+    labH: 'Chứng nhận và kiểm định độc lập',
+    labP: 'Công ty đạt ISO 9001:2015 cho hoạt động sản xuất và kinh doanh sơn. Phòng thí nghiệm thử sơn lỏng và màng sơn khô trước khi đưa ra chuyền.',
+    labCta: 'Xem nhà máy và phòng thí nghiệm',
+    certs: [['img/iso.jpg', 'ISO 9001:2015', 'Sản xuất và kinh doanh sơn'], ['img/tcvn-alkyd.jpg', 'TCVN 5730:2020', 'Sơn alkyd'], ['img/tcvn-epoxy.jpg', 'TCVN 9014:2011', 'Sơn epoxy']],
+    certAlt: 'Giấy chứng nhận',
+    ctaH: 'Cần một màu cụ thể trên loại gỗ của bạn?',
+    ctaP: 'Cho chúng tôi biết loại gỗ, môi trường sử dụng và màu mong muốn. Bộ phận kỹ thuật sẽ tư vấn hệ sơn phù hợp.',
+    ctaAlt: 'Kỹ sư BiDiPaint phun mẫu khung tủ tại xưởng',
+  },
+  en: {
+    title: 'BiDiPaint | Wood, industrial and marine coatings from Vietnam',
+    desc: 'EXO Paint Vietnam manufactures BiDiPaint coatings for wood furniture factories, industrial projects and ships. 100 product engineers support you on the finishing line.',
+    eyebrow: 'Coatings manufacturer since 2016',
+    h1: 'Premium wood coatings – from sample concept to transfer and on-line production support',
+    lead: 'EXO Paint Vietnam manufactures BiDiPaint coatings for indoor and outdoor wood furniture factories. Our engineers make the samples, stand on the line and match colours with your team.',
+    cta1: 'See colour standards on wood',
+    cta2: 'View wood coating systems',
+    heroAlt: 'Illustration of a living room with walnut furniture opening onto a wooden deck',
+    badgeT: 'ISO 9001:2015',
+    badge: 'Paint manufacturing and trading. Issued by KenCert, valid until 23 Aug 2027.',
+    proofsH: 'How we work with your factory',
+    proofs: [
+      ['Samples on your actual wood', 'We develop colour on your own wood panels, flat and fluted, before quoting.'],
+      ['Engineers on your line', '100 product engineers coach sprayers and fix defects right on the finishing line.'],
+      ['Independent testing', 'Alkyd paints certified to TCVN 5730:2020, epoxy to TCVN 9014:2011, with further testing by Bureau Veritas and TÜV.'],
+    ],
+    groupsEy: 'Products',
+    groupsH: 'Three coating groups, with wood at the core',
+    groupsP: 'Each system is chosen for the substrate, the end-use environment and your finishing line. Our technical team sends data sheets for the exact product code.',
+    groups: [
+      { k: 'wood', img: 'img/chuyen-son.jpg', alt: 'Furniture finishing line with BiDiPaint drums next to the spray booth', ey: 'Our core strength', h: 'Interior and exterior wood coatings', p: 'PU, antique-effect NC, waterborne, UV and epoxy for wood.' },
+      { k: 'industrial', img: 'img/san-epoxy.jpg', alt: 'Factory floor being coated with green epoxy', ey: 'Buildings and plants', h: 'Industrial and architectural coatings', p: 'Alkyd enamel, 1K galvanised primer, 2K acrylic and epoxy floor coatings.' },
+      { k: 'marine', img: 'img/tau.jpg', alt: 'Fishing boat painted blue and red on a slipway', ey: 'Steel structures, hulls', h: 'Protective and marine coatings', p: 'Anti-corrosion epoxy and antifouling for ship hulls.' },
+    ],
+    more: 'View details',
+    processEy: 'Process',
+    processH: 'A colour goes from sample panel to production line in 3 steps',
+    process: [
+      ['img/art-the.jpg', 'Two walnut-colour sample panels, one fluted and one flat', 'Sample panel for approval', 'We develop the colour on wood so you can see colour and surface first. The approved panel becomes the reference.'],
+      ['img/art-panel.jpg', 'Two step panels revealing each coat, with a sample panel in front', 'Step panel', 'Each coat is masked in stages, so the production manager sees the surface after every step and signs off the process.'],
+      ['img/art-doichieu.jpg', 'Sample panel marked QC next to a product on the conveyor', 'On-line production support', 'BiDiPaint engineers stand on the line with your team and check against the sample panel throughout the batch.'],
+    ],
+    colorsEy: 'Colour tool',
+    colorsH: 'See 7 standard colours on 4 wood species',
+    colorsP: 'Pick a standard colour and switch between oak, ash, rubber wood and walnut to see how the same colour changes. Every colour shows all 6 coats.',
+    colorsCta: 'Open colour standards',
+    colorsAlt: 'Pigmented sample panels fully covering the wood grain',
+    caseEy: 'Featured project',
+    caseH: 'A real walnut colour project, delivered in production',
+    caseP: 'A walnut colour on furniture, delivered with a partner factory. Step panels let the production manager approve every stage before mass production.',
+    caseCta: 'See the project process',
+    layers: ['Bare wood', 'Each coat, masked in steps', 'Finished surface'],
+    layersAlt: 'Step panel: bare wood at the top, middle bands revealing each coat, finished walnut surface at the bottom',
+    labEy: 'Certification',
+    labH: 'Certified and independently tested',
+    labP: 'The company holds ISO 9001:2015 for paint manufacturing and trading. Our laboratory tests liquid paint and dry film before anything reaches the line.',
+    labCta: 'See our factory and laboratory',
+    certs: [['img/iso.jpg', 'ISO 9001:2015', 'Paint manufacturing and trading'], ['img/tcvn-alkyd.jpg', 'TCVN 5730:2020', 'Alkyd paints'], ['img/tcvn-epoxy.jpg', 'TCVN 9014:2011', 'Epoxy paints']],
+    certAlt: 'Certificate',
+    ctaH: 'Need a specific colour on your wood?',
+    ctaP: 'Tell us the wood species, end-use environment and target colour. Our technical team will recommend the right coating system.',
+    ctaAlt: 'BiDiPaint engineer spraying a cabinet frame sample in the workshop',
+  },
+}[lang];
+const tops = [7, 28, 70];
+---
+<Base lang={lang} route="home" title={T.title} description={T.desc}>
+  <section class="hero on-deep">
+    <div class="hero__media"><Img src="ai/go-noi-ngoai-that.png" alt={T.heroAlt} sizes="(min-width: 900px) 100vw, 100vw" widths={[800, 1280, 1920]} loading="eager" fetchpriority="high" /></div>
+    <div class="hero__inner">
+      <div class="hero__panel">
+        <p class="eyebrow">{T.eyebrow}</p>
+        <h1 class="mt-lg">{T.h1}</h1>
+        <p class="lead">{T.lead}</p>
+        <div class="actions">
+          <a class="btn btn--primary" href={href('colors', lang)}>{T.cta1}</a>
+          <a class="btn btn--secondary" href={href('wood', lang)}>{T.cta2}</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__badge"><div><strong>{T.badgeT}</strong>{T.badge}</div></div>
+  </section>
+
+  <section class="section" aria-labelledby="proofs-h">
+    <div class="container">
+      <h2 id="proofs-h" class="visually-hidden">{T.proofsH}</h2>
+      <ol class="proofs" role="list">
+        {T.proofs.map(([h, p], i) => (
+          <li class="proof"><span class="proof__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{h}</h3><p>{p}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--deep on-deep" aria-labelledby="groups-h">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div><p class="eyebrow">{T.groupsEy}</p><h2 id="groups-h" class="mt-lg">{T.groupsH}</h2></div>
+        <p>{T.groupsP}</p>
+      </div>
+      <ul class="cards cards--3" role="list">
+        {T.groups.map((g) => (
+          <li>
+            <a class="card-media" href={href(g.k as 'wood', lang)}>
+              <Img src={g.img} alt={g.alt} sizes="(min-width: 760px) 33vw, 100vw" widths={[480, 800]} />
+              <div class="card-media__body">
+                <span class="eyebrow">{g.ey}</span>
+                <h3 class="mt-lg">{g.h}</h3>
+                <p>{g.p}</p>
+                <span class="card-media__more">{T.more}</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="process-h">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">{T.processEy}</p><h2 id="process-h" class="measure">{T.processH}</h2></div>
+      <ol class="steps steps--3" role="list">
+        {T.process.map(([src, alt, h, p]) => (
+          <li class="step"><Img src={src} alt={alt} sizes="(min-width: 760px) 33vw, 100vw" widths={[480, 800]} /><div class="step__n"><h3>{h}</h3></div><p>{p}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <StatBand lang={lang} />
+
+  <section class="section" aria-labelledby="colors-h" data-theme="wood" style="background:var(--surface)">
+    <div class="container split split--wide-media">
+      <figure class="figure"><Img src="img/pigment.jpg" alt={T.colorsAlt} sizes="(min-width: 900px) 55vw, 100vw" /></figure>
+      <div>
+        <p class="eyebrow">{T.colorsEy}</p>
+        <h2 id="colors-h" class="mt-lg">{T.colorsH}</h2>
+        <p class="lead mt-lg">{T.colorsP}</p>
+        <div class="actions"><a class="btn btn--primary" href={href('colors', lang)}>{T.colorsCta}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="case-h">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">{T.caseEy}</p>
+        <h2 id="case-h" class="mt-lg">{T.caseH}</h2>
+        <p class="lead mt-lg">{T.caseP}</p>
+        <div class="actions"><a class="btn btn--primary" href={href('art09', lang)}>{T.caseCta}</a></div>
+      </div>
+      <figure class="layers">
+        <Img src="img/step-panel.jpg" alt={T.layersAlt} sizes="(min-width: 900px) 50vw, 100vw" />
+        <ul aria-hidden="true">{T.layers.map((l, i) => <li style={`top:${tops[i]}%`}>{l}</li>)}</ul>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="lab-h">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">{T.labEy}</p>
+        <h2 id="lab-h" class="mt-lg">{T.labH}</h2>
+        <p class="lead mt-lg">{T.labP}</p>
+        <p class="mt-xl"><a class="link-more" href={href('capabilities', lang)}>{T.labCta}</a></p>
+      </div>
+      <div class="certs">
+        {T.certs.map(([src, h, s]) => (
+          <a class="cert" href={`${href('capabilities', lang)}#chung-nhan`}>
+            <Img src={src} alt={`${T.certAlt} ${h}, ${s}`} sizes="(min-width: 900px) 15vw, 33vw" widths={[320, 480]} />
+            <strong>{h}</strong><span>{s}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} title={T.ctaH} text={T.ctaP} image="img/kythuat-phun.jpg" imageAlt={T.ctaAlt} />
+</Base>

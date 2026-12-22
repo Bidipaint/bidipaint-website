@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { ROUTES, UI, CONTACT, type Lang, type RouteKey } from '../i18n/site';
+
+interface Props {
+  lang: Lang;
+  route: RouteKey;
+  title: string;
+  description: string;
+  theme?: 'brand' | 'wood';
+  ogImage?: string;
+}
+const { lang, route, title, description, theme = 'brand', ogImage = '/og-image.jpg' } = Astro.props;
+const t = UI[lang];
+const site = Astro.site!;
+const canonical = new URL(ROUTES[route][lang], site).href;
+const alt = (l: Lang) => new URL(ROUTES[route][l], site).href;
+const fullTitle = route === 'home' ? title : `${title} | BiDiPaint`;
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Công ty TNHH Sơn EXO Việt Nam',
+  alternateName: 'BiDiPaint',
+  url: new URL('/', site).href,
+  logo: new URL('/logo.jpg', site).href,
+  slogan: 'Keep color ideas for life!',
+  foundingDate: '2016',
+  email: CONTACT.email,
+  telephone: '+84-256-3548222',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Lô B37, KCN Phú Tài',
+    addressLocality: 'Quy Nhơn Bắc',
+    addressRegion: 'Gia Lai',
+    addressCountry: 'VN',
+  },
+};
+---
+<!doctype html>
+<html lang={lang} data-theme={theme} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="vi" href={alt('vi')} />
+    <link rel="alternate" hreflang="en" href={alt('en')} />
+    <link rel="alternate" hreflang="x-default" href={alt('vi')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BiDiPaint" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage, site).href} />
+    <meta property="og:locale" content={lang === 'vi' ? 'vi_VN' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1C2856" />
+    <link rel="icon" href="/favicon.jpg" type="image/jpeg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Exo+2:wght@600;700&display=swap" />
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+    {route === 'home' && <script type="application/ld+json" set:html={JSON.stringify(org)} />}
+  </head>
+  <body>
+    <a class="skip" href="#noi-dung">{t.skip}</a>
+    <Header lang={lang} route={route} />
+    <main id="noi-dung">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

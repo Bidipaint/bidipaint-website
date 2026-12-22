@@ -1,0 +1,47 @@
+---
+import { UI, NAV_KEYS, CONTACT, href, type Lang, type RouteKey } from '../i18n/site';
+interface Props { lang: Lang; route: RouteKey }
+const { lang, route } = Astro.props;
+const t = UI[lang];
+const other: Lang = lang === 'vi' ? 'en' : 'vi';
+const current = (k: string) => k === route || (k === 'projects' && route === 'art09');
+---
+<div class="topbar">
+  <div class="container">
+    <div class="topbar__contact">
+      <span>{t.hotlineLbl}: <a href={CONTACT.hotlineHref}>{CONTACT.hotline}</a></span>
+      <span class="topbar__email">{t.emailLbl}: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></span>
+    </div>
+    <a class="topbar__lang" href={href(route, other)} hreflang={other} lang={other} aria-label={t.langSwitchLabel}>{t.langSwitch}</a>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href={href('home', lang)}>
+      <span class="brand__logo"><img src="/logo.jpg" width="900" height="1003" alt={t.logoAlt} /></span>
+      <span class="brand__name">BiDiPaint<br /><span style="font-weight:500">{t.company}</span></span>
+    </a>
+    <button class="btn btn--secondary nav-toggle" type="button" aria-expanded="false" aria-controls="menu" data-open={t.menu} data-close={t.close}>{t.menu}</button>
+    <nav class="nav" id="menu" aria-label={t.navLabel}>
+      <ul>
+        {NAV_KEYS.map((k) => (
+          <li><a href={href(k, lang)} aria-current={current(k) ? 'page' : undefined}>{t.nav[k]}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const nav = document.getElementById('menu');
+  if (btn && nav) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? btn.dataset.close! : btn.dataset.open!;
+      nav.classList.toggle('is-open', open);
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); btn.focus(); } });
+    matchMedia('(min-width: 1121px)').addEventListener('change', (e) => { if (e.matches) set(false); });
+  }
+</script>

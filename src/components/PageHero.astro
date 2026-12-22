@@ -1,0 +1,23 @@
+---
+import Img from './Img.astro';
+import { UI, href, type Lang } from '../i18n/site';
+interface Crumb { label: string; href?: string }
+interface Props { lang: Lang; eyebrow?: string; title: string; lead?: string; image?: string; imageAlt?: string; crumbs?: Crumb[]; soft?: boolean }
+const { lang, eyebrow, title, lead, image, imageAlt = '', crumbs = [], soft = false } = Astro.props;
+const t = UI[lang];
+---
+<section class:list={['page-hero on-deep', { 'page-hero--plain': !image, 'page-hero--soft': soft }]}>
+  {image && <div class="page-hero__media"><Img src={image} alt={imageAlt} sizes="100vw" loading="eager" fetchpriority="high" widths={[800, 1280, 1920]} /></div>}
+  <div class="container">
+    <nav class="crumbs" aria-label={t.breadcrumb}>
+      <ol>
+        <li><a href={href('home', lang)}>{t.home}</a></li>
+        {crumbs.map((c) => <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>)}
+      </ol>
+    </nav>
+    {eyebrow && <p class="eyebrow mt-xl">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

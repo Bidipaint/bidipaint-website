@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { href, UI, type Lang } from '../i18n/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = UI[lang];
+
+const T = {
+  vi: {
+    title: 'Sơn công nghiệp và dân dụng',
+    desc: 'Sơn dầu alkyd đạt TCVN 5730:2020, sơn kẽm đa năng 1K, sơn acrylic 2K và sơn epoxy sàn đạt TCVN 9014:2011 cho nhà xưởng và công trình.',
+    eyebrow: 'Nhà xưởng, kết cấu thép, công trình',
+    h1: 'Sơn công nghiệp có chứng nhận TCVN cho nhà xưởng và kết cấu thép',
+    lead: 'Bốn dòng sơn cho kết cấu thép, vật liệu mạ kẽm và sàn nhà xưởng. Cho chúng tôi biết bề mặt và môi trường sử dụng để nhận đúng hệ sơn.',
+    heroAlt: 'Ảnh minh họa nhà xưởng khung thép navy với sàn sơn epoxy',
+    prodEy: 'Sản phẩm',
+    prodH: 'Bốn dòng sơn công nghiệp và dân dụng',
+    products: [
+      ['Alkyd', 'Sơn dầu alkyd', 'Cho kết cấu thép trong nhà xưởng và công trình.', 'Chứng nhận TCVN 5730:2020'],
+      ['1K', 'Sơn kẽm đa năng 1K', 'Cho vật liệu mạ kẽm như tôn, ống và kết cấu thép mạ kẽm.', ''],
+      ['2K', 'Sơn acrylic 2K', 'Sơn phủ hai thành phần cho kết cấu và thiết bị.', ''],
+      ['Epoxy', 'Sơn epoxy sàn', 'Cho sàn nhà xưởng và kho.', 'Chứng nhận TCVN 9014:2011'],
+    ],
+    galEy: 'Công trình',
+    galH: 'Sàn và kết cấu sơn BiDiPaint',
+    gallery: [
+      ['img/san-epoxy.jpg', 'Sàn nhà xưởng sơn epoxy màu xanh đang thi công', 'Thi công sơn epoxy sàn nhà xưởng.'],
+      ['img/san-xanh.jpg', 'Sàn nhà xưởng hoàn thiện bằng sơn epoxy xanh lá', 'Sàn epoxy hoàn thiện, phân làn bằng màu.'],
+      ['img/son-1k.jpg', 'Lon sơn đa năng 1K cho vật liệu mạ kẽm', 'Sơn kẽm đa năng 1K cho vật liệu mạ kẽm.'],
+    ],
+    certEy: 'Chứng nhận',
+    certH: 'Hai chứng nhận TCVN do KenCert cấp',
+    certP: 'Chứng nhận có hiệu lực đến 23/08/2027. Liên hệ chúng tôi nếu bạn cần hồ sơ thử nghiệm cho hồ sơ thầu.',
+    certs: [['img/tcvn-alkyd.jpg', 'TCVN 5730:2020', 'Sơn alkyd'], ['img/tcvn-epoxy.jpg', 'TCVN 9014:2011', 'Sơn epoxy']],
+    certAlt: 'Giấy chứng nhận',
+    certMore: 'Xem tất cả chứng nhận',
+    ctaH: 'Nhận đề xuất hệ sơn cho công trình',
+    ctaP: 'Gửi loại bề mặt, diện tích và môi trường sử dụng. Chúng tôi sẽ đề xuất hệ sơn kèm tài liệu kỹ thuật.',
+    ctaAlt: 'Sàn nhà xưởng hoàn thiện bằng sơn epoxy xanh lá',
+  },
+  en: {
+    title: 'Industrial and architectural coatings',
+    desc: 'Alkyd enamel certified to TCVN 5730:2020, 1K galvanised primer, 2K acrylic and epoxy floor coatings certified to TCVN 9014:2011 for plants and buildings.',
+    eyebrow: 'Plants, steel structures, buildings',
+    h1: 'TCVN-certified industrial coatings for plants and steel structures',
+    lead: 'Four product lines for steel structures, galvanised materials and factory floors. Tell us the substrate and environment to get the right system.',
+    heroAlt: 'Illustration of a navy steel-frame factory with an epoxy-coated floor',
+    prodEy: 'Products',
+    prodH: 'Four industrial and architectural lines',
+    products: [
+      ['Alkyd', 'Alkyd enamel', 'For steel structures in plants and buildings.', 'Certified to TCVN 5730:2020'],
+      ['1K', '1K multi-purpose zinc coating', 'For galvanised materials such as roofing sheet, pipes and galvanised steel.', ''],
+      ['2K', '2K acrylic', 'Two-component topcoat for structures and equipment.', ''],
+      ['Epoxy', 'Epoxy floor coating', 'For factory and warehouse floors.', 'Certified to TCVN 9014:2011'],
+    ],
+    galEy: 'Projects',
+    galH: 'Floors and structures finished with BiDiPaint',
+    gallery: [
+      ['img/san-epoxy.jpg', 'Factory floor being coated with green epoxy', 'Applying epoxy to a factory floor.'],
+      ['img/san-xanh.jpg', 'Factory floor finished in green epoxy', 'Finished epoxy floor with colour-coded lanes.'],
+      ['img/son-1k.jpg', 'Can of 1K multi-purpose coating for galvanised materials', '1K multi-purpose coating for galvanised materials.'],
+    ],
+    certEy: 'Certification',
+    certH: 'Two TCVN certificates issued by KenCert',
+    certP: 'Valid until 23 Aug 2027. Contact us if you need test reports for a tender file.',
+    certs: [['img/tcvn-alkyd.jpg', 'TCVN 5730:2020', 'Alkyd paints'], ['img/tcvn-epoxy.jpg', 'TCVN 9014:2011', 'Epoxy paints']],
+    certAlt: 'Certificate',
+    certMore: 'See all certificates',
+    ctaH: 'Get a coating proposal for your project',
+    ctaP: 'Send the substrate, area and end-use environment. We will propose a system with technical documents.',
+    ctaAlt: 'Factory floor finished in green epoxy',
+  },
+}[lang];
+---
+<Base lang={lang} route="industrial" title={T.title} description={T.desc}>
+  <PageHero lang={lang} eyebrow={T.eyebrow} title={T.h1} lead={T.lead} image="ai/nha-xuong.png" imageAlt={T.heroAlt} crumbs={[{ label: u.nav.industrial }]} />
+
+  <section class="section" aria-labelledby="prod-h">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">{T.prodEy}</p><h2 id="prod-h">{T.prodH}</h2></div>
+      <ul class="product-grid" role="list">
+        {T.products.map(([tag, h, p, cert]) => (
+          <li class="product"><span class="product__tag">{tag}</span><h3>{h}</h3><p>{p}</p>{cert && <p class="product__cert">{cert}</p>}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="gal-h">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">{T.galEy}</p><h2 id="gal-h">{T.galH}</h2></div>
+      <div class="gallery">
+        {T.gallery.map(([src, alt, cap]) => <figure><Img src={src} alt={alt} sizes="(min-width: 1000px) 33vw, (min-width: 600px) 50vw, 100vw" widths={[480, 800]} /><figcaption class="caption">{cap}</figcaption></figure>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cert-h">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">{T.certEy}</p>
+        <h2 id="cert-h" class="mt-lg">{T.certH}</h2>
+        <p class="lead mt-lg">{T.certP}</p>
+        <p class="mt-xl"><a class="link-more" href={`${href('capabilities', lang)}#chung-nhan`}>{T.certMore}</a></p>
+      </div>
+      <div class="certs" style="grid-template-columns:repeat(2,1fr)">
+        {T.certs.map(([src, h, s]) => (
+          <a class="cert" href={`${href('capabilities', lang)}#chung-nhan`}><Img src={src} alt={`${T.certAlt} ${h}, ${s}`} sizes="(min-width: 900px) 22vw, 50vw" widths={[320, 480]} /><strong>{h}</strong><span>{s}</span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} title={T.ctaH} text={T.ctaP} image="img/san-xanh.jpg" imageAlt={T.ctaAlt} />
+</Base>

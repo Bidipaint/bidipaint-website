@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import PageHero from '../components/PageHero.astro';
+import StatBand from '../components/StatBand.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { UI, type Lang } from '../i18n/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = UI[lang];
+
+const T = {
+  vi: {
+    title: 'Năng lực, nhà máy và phòng thí nghiệm',
+    desc: 'Nhà máy sơn tại KCN Phú Tài thành lập năm 2016, phòng thí nghiệm thử màng sơn, chứng nhận ISO 9001:2015 và TCVN của Công ty TNHH Sơn EXO Việt Nam.',
+    eyebrow: 'Công ty TNHH Sơn EXO Việt Nam',
+    h1: 'Nhà sản xuất sơn tại KCN Phú Tài, thành lập năm 2016',
+    lead: 'Hơn 200 nhân sự ở 6 bộ phận, trong đó 100 kỹ sư sản phẩm làm việc tại nhà máy đối tác. Trạm dịch vụ khách hàng đặt tại miền Bắc, Đà Nẵng, Tây Nguyên, Đồng Nai và TP. Hồ Chí Minh.',
+    heroAlt: 'Khu đóng gói với các pallet thùng sơn BiDiPaint thành phẩm',
+    lineEy: 'Nhà máy',
+    lineH: 'Bốn khu vực làm ra một thùng sơn',
+    lineP: 'Nguyên liệu đi qua bốn khu vực trong nhà máy trước khi xuất xưởng.',
+    line: [
+      ['img/phantan.jpg', 'Máy phân tán nguyên liệu thô', 'Phân tán', 'Khuấy phân tán nguyên liệu thô và màu trước khi nghiền.'],
+      ['img/nghien-bi.jpg', 'Máy nghiền bi nằm công suất lớn', 'Nghiền', 'Nghiền màu và base bằng máy nghiền bi.'],
+      ['img/phamau.jpg', 'Khu vực pha màu hoàn thiện sơn', 'Pha màu', 'Pha và chỉnh màu để hoàn thiện sơn.'],
+      ['img/donggoi.jpg', 'Thùng sơn thành phẩm tại khu đóng gói', 'Đóng gói', 'Chiết sơn và đóng gói tự động.'],
+    ],
+    labEy: 'Phòng thí nghiệm',
+    labH: 'Thử màng sơn trước khi đưa ra chuyền',
+    labP: 'Phòng thí nghiệm kiểm tra cả sơn lỏng lẫn màng sơn khô. Đội ngũ R&D có 15 đến 20 năm kinh nghiệm.',
+    lab: [
+      ['img/lab-uv.jpg', 'Thiết bị thử lão hóa UV', 'Thử lão hóa dưới tia UV.'],
+      ['img/lab-coly.jpg', 'Thiết bị thử cơ lý màng sơn khô', 'Thử cơ lý màng sơn khô.'],
+      ['img/lab-maimon.jpg', 'Thiết bị thử mài mòn và cân phân tích', 'Thử độ mài mòn màng sơn.'],
+      ['img/lab-uvline.jpg', 'Thiết bị chạy thử nghiệm sơn UV', 'Chạy thử sơn UV.'],
+      ['img/test-khang.jpg', 'Mặt gỗ sơn đang thử với nhiều loại chất lỏng', 'Thử khả năng kháng các chất trên bề mặt.'],
+      ['img/test-bamdinh.jpg', 'Mẫu gỗ sơn đã rạch ô để thử độ bám dính, bên cạnh là băng dính thử', 'Thử độ bám dính bằng cách rạch ô trên mẫu gỗ.'],
+    ],
+    certEy: 'Chứng nhận',
+    certH: 'Chứng nhận có hiệu lực đến 23/08/2027',
+    certP: 'Do KenCert cấp ngày 24/08/2026. Bấm vào từng giấy để xem bản lớn. Sản phẩm còn được thử nghiệm tại Bureau Veritas và TÜV theo yêu cầu dự án.',
+    certs: [['img/iso.jpg', 'ISO 9001:2015', 'Sản xuất và kinh doanh sơn'], ['img/tcvn-alkyd.jpg', 'TCVN 5730:2020', 'Sơn alkyd'], ['img/tcvn-epoxy.jpg', 'TCVN 9014:2011', 'Sơn epoxy']],
+    certAlt: 'Giấy chứng nhận',
+    visionH: 'Tầm nhìn',
+    vision: 'Trở thành đối tác sơn đáng tin cậy của ngành nội thất và công nghiệp Việt Nam, gìn giữ trọn vẹn mọi ý tưởng màu sắc theo thời gian.',
+    missionH: 'Sứ mệnh',
+    mission: 'Mang đến sản phẩm sơn BiDiPaint đúng với giá trị khách hàng yêu cầu, không ngừng cải tiến công nghệ vật liệu và đồng hành kỹ thuật trực tiếp tại từng nhà máy, từng công trình.',
+    ctaH: 'Trao đổi về sản lượng và tiến độ',
+    ctaP: 'Cho chúng tôi biết nhu cầu của nhà máy hoặc công trình để cùng lên phương án cung ứng.',
+    ctaAlt: 'Khu vực pha màu hoàn thiện sơn',
+  },
+  en: {
+    title: 'Capabilities, factory and laboratory',
+    desc: 'Coatings factory in Phu Tai Industrial Park since 2016, a laboratory for paint film testing, ISO 9001:2015 and TCVN certification at EXO Paint Vietnam.',
+    eyebrow: 'EXO Paint Vietnam Co., Ltd.',
+    h1: 'A coatings manufacturer in Phu Tai Industrial Park since 2016',
+    lead: 'More than 200 staff across 6 departments, including 100 product engineers working at partner factories. Customer service stations in the North, Da Nang, the Central Highlands, Dong Nai and Ho Chi Minh City.',
+    heroAlt: 'Packing area with pallets of finished BiDiPaint drums',
+    lineEy: 'Factory',
+    lineH: 'Four areas that make a drum of paint',
+    lineP: 'Raw materials pass through four areas of the factory before shipping.',
+    line: [
+      ['img/phantan.jpg', 'Raw material dispersion machine', 'Dispersion', 'Raw materials and pigments are dispersed before milling.'],
+      ['img/nghien-bi.jpg', 'Large horizontal bead mill', 'Milling', 'Pigment and base are milled in bead mills.'],
+      ['img/phamau.jpg', 'Colour tinting area for finished paint', 'Tinting', 'Colour is mixed and adjusted to finish the paint.'],
+      ['img/donggoi.jpg', 'Finished paint drums in the packing area', 'Packing', 'Automatic filling and packing.'],
+    ],
+    labEy: 'Laboratory',
+    labH: 'Testing the paint film before it reaches the line',
+    labP: 'Our laboratory tests both liquid paint and dry film. The R&D team has 15 to 20 years of experience.',
+    lab: [
+      ['img/lab-uv.jpg', 'UV ageing test equipment', 'UV ageing test.'],
+      ['img/lab-coly.jpg', 'Mechanical test equipment for dry paint film', 'Mechanical testing of dry film.'],
+      ['img/lab-maimon.jpg', 'Abrasion tester and analytical balance', 'Abrasion resistance test.'],
+      ['img/lab-uvline.jpg', 'UV coating trial equipment', 'UV coating trial.'],
+      ['img/test-khang.jpg', 'Coated wood surface being tested with several liquids', 'Chemical resistance test on the surface.'],
+      ['img/test-bamdinh.jpg', 'Coated wood sample cross-cut for adhesion testing, with test tape beside it', 'Cross-cut adhesion test on a wood sample.'],
+    ],
+    certEy: 'Certification',
+    certH: 'Certificates valid until 23 Aug 2027',
+    certP: 'Issued by KenCert on 24 Aug 2026. Select a certificate to view it full size. Products are also tested by Bureau Veritas and TÜV on project request.',
+    certs: [['img/iso.jpg', 'ISO 9001:2015', 'Paint manufacturing and trading'], ['img/tcvn-alkyd.jpg', 'TCVN 5730:2020', 'Alkyd paints'], ['img/tcvn-epoxy.jpg', 'TCVN 9014:2011', 'Epoxy paints']],
+    certAlt: 'Certificate',
+    visionH: 'Vision',
+    vision: 'To be a trusted coatings partner for Vietnam’s furniture and industrial sectors, keeping every colour idea intact over time.',
+    missionH: 'Mission',
+    mission: 'To deliver BiDiPaint coatings that match the value our customers ask for, keep improving our materials technology, and support every factory and project on site.',
+    ctaH: 'Talk to us about volume and lead times',
+    ctaP: 'Tell us what your factory or project needs and we will plan supply together.',
+    ctaAlt: 'Colour tinting area for finished paint',
+  },
+}[lang];
+const certImgs = import.meta.glob<{ default: { src: string } }>('/src/assets/img/{iso,tcvn-alkyd,tcvn-epoxy}.jpg', { eager: true });
+const full = (src: string) => certImgs['/src/assets/' + src]?.default.src;
+---
+<Base lang={lang} route="capabilities" title={T.title} description={T.desc}>
+  <PageHero lang={lang} eyebrow={T.eyebrow} title={T.h1} lead={T.lead} image="img/donggoi.jpg" imageAlt={T.heroAlt} crumbs={[{ label: u.nav.capabilities }]} />
+
+  <section class="section" id="nha-may" aria-labelledby="line-h">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">{T.lineEy}</p><h2 id="line-h">{T.lineH}</h2><p>{T.lineP}</p></div>
+      <ol class="steps steps--4" role="list">
+        {T.line.map(([src, alt, h, p]) => <li class="step"><Img src={src} alt={alt} sizes="(min-width: 1100px) 25vw, (min-width: 760px) 50vw, 100vw" widths={[480, 800]} /><div class="step__n"><h3>{h}</h3></div><p>{p}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <StatBand lang={lang} />
+
+  <section class="section section--alt" id="phong-thi-nghiem" aria-labelledby="lab-h">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">{T.labEy}</p><h2 id="lab-h">{T.labH}</h2><p>{T.labP}</p></div>
+      <div class="gallery">
+        {T.lab.map(([src, alt, cap]) => <figure><Img src={src} alt={alt} sizes="(min-width: 1000px) 33vw, (min-width: 600px) 50vw, 100vw" widths={[480, 800]} /><figcaption class="caption">{cap}</figcaption></figure>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="chung-nhan" aria-labelledby="cert-h">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">{T.certEy}</p><h2 id="cert-h">{T.certH}</h2><p>{T.certP}</p></div>
+      <div class="certs" style="max-width:880px">
+        {T.certs.map(([src, h, s]) => (
+          <a class="cert" href={full(src)} target="_blank" rel="noopener"><Img src={src} alt={`${T.certAlt} ${h}, ${s}`} sizes="(min-width: 900px) 280px, 33vw" widths={[320, 560]} /><strong>{h}</strong><span>{s}</span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--deep on-deep" aria-label={`${T.visionH}, ${T.missionH}`}>
+    <div class="container split split--top">
+      <div><h2>{T.visionH}</h2><p class="lead mt-lg">{T.vision}</p></div>
+      <div><h2>{T.missionH}</h2><p class="lead mt-lg">{T.mission}</p></div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} title={T.ctaH} text={T.ctaP} image="img/phamau.jpg" imageAlt={T.ctaAlt} />
+</Base>

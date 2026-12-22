@@ -1,0 +1,300 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { href, UI, type Lang } from '../i18n/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = UI[lang];
+
+const T = {
+  vi: {
+    title: 'Màu chuẩn trên vân gỗ',
+    desc: 'Bảng màu sơn gỗ tương tác: 7 màu chuẩn BiDiPaint trên Sồi, Ash, Cao su và Walnut, hiển thị đủ 6 lớp từ gỗ mộc đến sơn bóng.',
+    eyebrow: 'Lưu trình sơn gỗ · hệ NC',
+    h1: 'Màu chuẩn trên vân gỗ',
+    lead: 'Chọn một màu chuẩn, rồi đổi loại gỗ để so sánh. Mỗi bước là một lớp màu phủ chồng lên lớp trước, nên cùng một màu sẽ ra sắc khác nhau tùy loại gỗ.',
+    h_color: 'Chọn màu chuẩn',
+    h_wood: 'Chọn loại gỗ',
+    nativeTag: 'Gỗ gốc của tấm mẫu',
+    panelLbl: 'Các lớp màu theo từng bước thi công',
+    h_cmp: 'Màu hoàn thiện trên 4 loại gỗ',
+    cmpSub: 'Cùng một màu chuẩn, bấm vào loại gỗ để xem đủ 6 bước.',
+    foot: 'Màu trên màn hình chỉ để tham khảo. Bạn vui lòng xem tấm mẫu thật trước khi chốt màu.',
+    loading: 'Đang tải ảnh vân gỗ…',
+    ctaH: 'Muốn xem tấm mẫu thật?',
+    ctaP: 'Gọi bộ phận kỹ thuật để nhận tấm mẫu màu trên đúng loại gỗ của nhà máy.',
+    back: 'Xem các hệ sơn gỗ',
+  },
+  en: {
+    title: 'Colour standards on wood',
+    desc: 'Interactive wood colour chart: 7 BiDiPaint standard colours on oak, ash, rubber wood and walnut, showing all 6 coats from bare wood to topcoat.',
+    eyebrow: 'Wood finishing schedule · NC system',
+    h1: 'Colour standards on wood grain',
+    lead: 'Pick a standard colour, then switch wood species to compare. Each step is a coat laid over the previous one, so the same colour looks different on each wood.',
+    h_color: 'Choose a standard colour',
+    h_wood: 'Choose a wood species',
+    nativeTag: 'Original wood of the sample',
+    panelLbl: 'Colour layers for each finishing step',
+    h_cmp: 'Final colour on 4 wood species',
+    cmpSub: 'Same standard colour. Select a wood to see all 6 steps.',
+    foot: 'On-screen colours are for reference only. Please check a physical sample panel before confirming a colour.',
+    loading: 'Loading wood grain images…',
+    ctaH: 'Want to see a physical sample panel?',
+    ctaP: 'Call our technical team to get a colour sample on your factory’s own wood species.',
+    back: 'View wood coating systems',
+  },
+}[lang];
+
+const L = {
+  vi: {
+    woods: { soi: ['Sồi', 'Oak'], ash: ['Ash', 'Tần bì'], caosu: ['Cao su', 'Rubber wood'], walnut: ['Walnut', 'Óc chó'] },
+    steps: ['Stain sửa gỗ', 'Stain', 'Sơn lót', 'Sơn lót', 'Dặm màu', 'Sơn bóng (topcoat)'],
+    raw: 'Gỗ mộc', final: 'Màu hoàn thiện', illus: 'Minh họa', native: 'Gỗ gốc',
+    origin: 'Mẫu gốc trên {w}', title: '{c} trên gỗ {w}', sub: 'Từ gỗ mộc đến lớp sơn bóng, 6 bước thi công trên vân gỗ {w}.',
+    noteNative: 'Màu bước 6 đối chiếu tấm mẫu thật trên gỗ {w}. Màu bước 1–5 là minh họa.',
+    noteOther: 'Tấm mẫu thật của màu {c} làm trên gỗ {n}. Trên gỗ {w}, toàn bộ các bước là minh họa.',
+    tile: '{c} trên gỗ {w}',
+  },
+  en: {
+    woods: { soi: ['Oak', 'Sồi'], ash: ['Ash', 'Tần bì'], caosu: ['Rubber wood', 'Cao su'], walnut: ['Walnut', 'Óc chó'] },
+    steps: ['Wood-correcting stain', 'Stain', 'Sealer', 'Sealer', 'Toning', 'Topcoat'],
+    raw: 'Bare wood', final: 'Final colour', illus: 'Illustration', native: 'Original wood',
+    origin: 'Sample made on {w}', title: '{c} on {w}', sub: 'From bare wood to topcoat: 6 finishing steps on {w} grain.',
+    noteNative: 'Step 6 is matched to the physical sample panel on {w}. Steps 1–5 are illustrations.',
+    noteOther: 'The physical {c} sample panel is made on {n}. On {w}, every step is an illustration.',
+    tile: '{c} on {w}',
+  },
+}[lang];
+---
+<Base lang={lang} route="colors" title={T.title} description={T.desc} theme="wood">
+  <PageHero lang={lang} eyebrow={T.eyebrow} title={T.h1} lead={T.lead} crumbs={[{ label: u.nav.wood, href: href('wood', lang) }, { label: u.nav.colors }]} />
+
+  <section class="section mc" aria-label={T.h1}>
+    <div class="container">
+      <div class="mc-ctl" role="group" aria-labelledby="h-color">
+        <div class="mc-ctl-h"><span class="mc-num" aria-hidden="true">1</span><h2 id="h-color">{T.h_color}</h2></div>
+        <div class="mc-chips" id="mc-colors"></div>
+      </div>
+      <div class="mc-ctl" role="group" aria-labelledby="h-wood">
+        <div class="mc-ctl-h"><span class="mc-num" aria-hidden="true">2</span><h2 id="h-wood">{T.h_wood}</h2></div>
+        <div class="mc-chips" id="mc-woods"></div>
+      </div>
+
+      <div class="mc-stage">
+        <div class="mc-stage-h">
+          <div aria-live="polite"><h2 id="mc-title">{T.loading}</h2><p id="mc-sub"></p></div>
+          <span class="mc-tag" id="mc-nativeTag" hidden>{T.nativeTag}</span>
+        </div>
+        <canvas id="mc-panel" role="img" aria-label={T.panelLbl}></canvas>
+        <div class="mc-labels" id="mc-labels"></div>
+        <p class="mc-note" id="mc-note" aria-live="polite"></p>
+      </div>
+
+      <div class="mc-compare">
+        <h2 id="h-cmp">{T.h_cmp}</h2>
+        <p class="caption mt-lg">{T.cmpSub}</p>
+        <div class="mc-grid4" id="mc-tiles"></div>
+      </div>
+      <p class="caption mt-2xl">{T.foot}</p>
+      <noscript><p class="mt-lg">JavaScript is required for the colour chart.</p></noscript>
+    </div>
+  </section>
+
+  <section class="section section--deep on-deep">
+    <div class="container split">
+      <div><h2>{T.ctaH}</h2><p class="lead mt-lg">{T.ctaP}</p></div>
+      <div class="actions" style="margin-top:0">
+        <a class="btn btn--primary" href="tel:0941479879">{u.callTech} 0941.479.879</a>
+        <a class="btn btn--secondary" href={href('wood', lang)}>{T.back}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  .mc h2 { font-size: 22px; line-height: 1.25; }
+  .mc-ctl + .mc-ctl { margin-top: var(--space-2xl); }
+  .mc-ctl-h { display: flex; align-items: baseline; gap: 12px; margin-bottom: var(--space-md); }
+  .mc-num { font-family: var(--font-display); font-weight: 700; color: var(--deep); font-size: 22px; }
+  .mc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mc-chip {
+    display: flex; align-items: center; gap: 10px; text-align: left; min-height: 52px;
+    background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius-md);
+    padding: 8px 14px 8px 8px; font: 600 15px/1.3 var(--font-body); color: var(--ink); cursor: pointer;
+    transition: border-color .15s ease;
+  }
+  .mc-chip .sw { width: 36px; height: 36px; border-radius: var(--radius-sm); background-size: cover; flex: none; }
+  .mc-chip:hover { border-color: var(--line-strong); }
+  .mc-chip[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .mc-chip small { display: block; font-weight: 400; font-size: 13px; color: var(--ink-muted); line-height: 1.2; }
+  .mc-stage { margin-top: var(--space-2xl); background: #fff; border-radius: var(--radius-md); padding: var(--space-lg); border: 1px solid var(--line); }
+  .mc-stage-h { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  .mc-stage-h p { color: var(--ink-muted); font-size: 15px; margin-top: 4px; }
+  .mc-tag { display: inline-block; white-space: nowrap; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 13px; border-radius: var(--radius-sm); padding: 3px 8px; line-height: 1.3; }
+  #mc-panel { width: 100%; border-radius: var(--radius-md); aspect-ratio: 100 / 46; background: #efe6d6; }
+  .mc-labels { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 16px; }
+  .mc-lab { padding-right: 8px; }
+  .mc-lab .n { font-family: var(--font-display); font-weight: 700; color: var(--deep); font-size: 24px; line-height: 1; }
+  .mc-lab .t { font-weight: 600; font-size: 15px; line-height: 1.3; margin-top: 6px; }
+  .mc-lab .s { color: var(--ink-muted); font-size: 13px; margin-top: 4px; }
+  .mc-lab.raw .n { color: var(--ink-muted); }
+  .mc-note { color: var(--ink-muted); font-size: 15px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .mc-compare { margin-top: var(--space-3xl); }
+  .mc-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+  .mc-tile { background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius-md); padding: 10px; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+  .mc-tile canvas { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radius-sm); }
+  .mc-tile .nm { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; font-family: var(--font-display); font-weight: 700; font-size: 18px; }
+  .mc-tile .en { color: var(--ink-muted); font-size: 13px; font-family: var(--font-body); font-weight: 400; }
+  .mc-tile[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .mc-tile:hover { border-color: var(--line-strong); }
+  @media (max-width: 760px) {
+    .mc-stage { padding: 16px; }
+    #mc-panel { aspect-ratio: 4 / 3; }
+    .mc-lab .t { font-size: 11px; } .mc-lab .n { font-size: 18px; } .mc-lab .s { display: none; }
+    .mc-grid4 { grid-template-columns: repeat(2, 1fr); }
+    .mc-chips .mc-chip { flex: 1 1 calc(50% - 4px); padding: 6px 8px 6px 6px; gap: 8px; font-size: 14px; }
+    .mc-chip .sw { width: 30px; height: 30px; }
+    .mc-tile .nm { flex-direction: column; align-items: flex-start; font-size: 16px; }
+  }
+</style>
+
+<script is:inline define:vars={{ L }}>
+/* Màu chuẩn trên vân gỗ — đổi ảnh trong public/go-moc/ (ảnh vuông) thì màu tự hiệu chỉnh theo ảnh mới. */
+const SRC = { soi: '/go-moc/go-soi.jpg', ash: '/go-moc/go-ash.jpg', caosu: '/go-moc/go-caosu.jpg', walnut: '/go-moc/go-walnut.jpg' };
+const ORDER = ['soi', 'ash', 'caosu', 'walnut'];
+const WOODS = Object.fromEntries(ORDER.map((k) => [k, { name: L.woods[k][0], en: L.woods[k][1], src: SRC[k] }]));
+const STEPS = L.steps;
+const SHEEN = [0, 0, .035, .045, .045, .08];
+/* final: màu đo từ ảnh tấm mẫu thật trên gỗ gốc. tint: lớp màu trong. pig: lớp có bột màu che phủ. */
+const COLORS = [
+  { key: 'natural', name: 'Natural', native: 'caosu', final: '#b79b84', tint: [.35, .7, .78, .85, .96, 1] },
+  { key: 'light', name: 'Light', native: 'caosu', final: '#ac8051', tint: [.3, .72, .78, .84, .96, 1] },
+  { key: 'natural-oak', name: 'Natural Oak', native: 'soi', final: '#b6894f', tint: [.3, .7, .77, .84, .96, 1] },
+  { key: 'whitewash', name: 'Whitewash', native: 'soi', final: '#9d9b92', tint: [.3, .65, .72, .8, .95, 1], pig: { a: .55, inv: .55, f: [.1, .3, .42, .7, .92, 1] } },
+  { key: 'brown', name: 'Brown', native: 'walnut', final: '#622a06', tint: [.25, .55, .62, .75, .93, 1] },
+  { key: 'espresso', name: 'Espresso', native: 'caosu', final: '#56391f', tint: [.25, .62, .68, .74, .95, 1] },
+  { key: 'black', name: 'Black', native: 'ash', final: '#4e5462', tint: [.2, .4, .6, .8, .95, 1], pig: { a: .8, inv: .5, f: [.12, .3, .75, .9, .97, 1] } },
+];
+const fmt = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k] ?? '');
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const tex = {};
+const loadImg = (src) => new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = j; i.src = src; });
+async function prepWood(k) {
+  const img = await loadImg(WOODS[k].src);
+  const c = document.createElement('canvas'), S = 64; c.width = S; c.height = S; const x = c.getContext('2d'); x.drawImage(img, 0, 0, S, S);
+  const d = x.getImageData(0, 0, S, S).data; const m = [0, 0, 0];
+  for (let i = 0; i < d.length; i += 4) { m[0] += d[i]; m[1] += d[i + 1]; m[2] += d[i + 2]; }
+  tex[k] = { img, mean: m.map((v) => v / (S * S)), cache: {} };
+}
+function woodAt(k, w, h) {
+  const t = tex[k], key = w + 'x' + h; if (t.cache[key]) return t.cache[key];
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+  const iw = t.img.width, ih = t.img.height, s = Math.max(w / iw, h / ih), sw = w / s, sh = h / s;
+  x.drawImage(t.img, (iw - sw) / 2, (ih - sh) / 2, sw, sh, 0, 0, w, h);
+  const px = x.getImageData(0, 0, w, h).data, N = w * h, Lm = new Float32Array(N);
+  for (let i = 0; i < N; i++) Lm[i] = .299 * px[i * 4] + .587 * px[i * 4 + 1] + .114 * px[i * 4 + 2];
+  const R = Math.max(4, Math.round(Math.min(w, h) / 12)), W1 = w + 1, I = new Float64Array(W1 * (h + 1));
+  for (let y = 0; y < h; y++) { let r = 0; for (let a = 0; a < w; a++) { r += Lm[y * w + a]; I[(y + 1) * W1 + a + 1] = I[y * W1 + a + 1] + r; } }
+  const D = new Float32Array(N); let v = 0;
+  for (let y = 0; y < h; y++) for (let a = 0; a < w; a++) {
+    const l = Math.max(0, a - R), r = Math.min(w, a + R + 1), tp = Math.max(0, y - R), b = Math.min(h, y + R + 1);
+    const mean = (I[b * W1 + r] - I[tp * W1 + r] - I[b * W1 + l] + I[tp * W1 + l]) / ((r - l) * (b - tp));
+    const q = (Lm[y * w + a] - mean) / Math.max(mean, 1); D[y * w + a] = q; v += q * q;
+  }
+  const sd = Math.sqrt(v / N) || 1; for (let i = 0; i < N; i++) D[i] = Math.max(-2.5, Math.min(2.5, D[i] / sd));
+  return (t.cache[key] = { px, D });
+}
+function calib(C) {
+  if (C._k) return C._k; const R = tex[C.native].mean, T = hex(C.final);
+  if (!C.pig) return (C._k = { M: T.map((t, i) => Math.min(1, t / R[i])), P: [0, 0, 0], a: 0 });
+  const a = C.pig.a, Mw = [.97, .95, .93];
+  const P = T.map((t, i) => Math.max(0, Math.min(255, (t - (1 - a) * R[i] * Mw[i]) / a)));
+  return (C._k = { M: Mw, P, a });
+}
+function refine(C) {
+  const T = hex(C.final);
+  for (let it = 0; it < 3; it++) {
+    const K = calib(C), S = 96, o = new Uint8ClampedArray(S * S * 4);
+    paintStep(o, S, 0, 0, S, S, woodAt(C.native, S, S), C, 5); const s = [0, 0, 0];
+    for (let i = 0; i < o.length; i += 4) { s[0] += o[i]; s[1] += o[i + 1]; s[2] += o[i + 2]; }
+    const m = s.map((v) => v / (S * S));
+    for (let c = 0; c < 3; c++) { if (K.a > 0) K.P[c] = Math.max(0, Math.min(255, K.P[c] + (T[c] - m[c]) / K.a)); else K.M[c] = Math.min(1, K.M[c] * T[c] / Math.max(m[c], 1)); }
+  }
+}
+function paintStep(o, W, x0, y0, w, h, src, C, step) {
+  const { px, D } = src, K = calib(C), f = step < 0 ? 0 : C.tint[step], pa = step < 0 || !C.pig ? 0 : K.a * C.pig.f[step], inv = C.pig ? C.pig.inv : 0;
+  const m = K.M.map((v) => Math.pow(v, f)), sh = step < 0 ? 0 : SHEEN[step];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const si = y * w + x, i = si * 4, dd = D[si], oi = ((y0 + y) * W + x0 + x) * 4;
+    const t = x / w * .55 + y / h * .45, hl = sh * Math.exp(-Math.pow((t - .3) / .2, 2));
+    for (let c = 0; c < 3; c++) {
+      let v = px[i + c] * m[c];
+      if (pa > 0) { const p = K.P[c] * (1 - inv * .32 * dd) + (dd < 0 ? -dd * inv * 18 : 0); v = v * (1 - pa) + p * pa; }
+      v = v + (255 - v) * hl; o[oi + c] = v < 0 ? 0 : v > 255 ? 255 : v;
+    }
+    o[oi + 3] = 255;
+  }
+}
+const cur = { color: COLORS[0], wood: COLORS[0].native };
+const $ = (id) => document.getElementById(id);
+function swatchURL(C) {
+  const c = document.createElement('canvas'); c.width = 72; c.height = 72; const x = c.getContext('2d'); const id = x.createImageData(72, 72);
+  paintStep(id.data, 72, 0, 0, 72, 72, woodAt(C.native, 72, 72), C, 5); x.putImageData(id, 0, 0); return c.toDataURL();
+}
+function el(tag, cls, html) { const e = document.createElement(tag); e.className = cls; if (html) e.innerHTML = html; return e; }
+function buildControls() {
+  const cc = $('mc-colors'); cc.innerHTML = '';
+  COLORS.forEach((C) => {
+    const b = el('button', 'mc-chip', `<span class="sw" style="background-image:url(${swatchURL(C)})"></span><span>${C.name}<small>${fmt(L.origin, { w: WOODS[C.native].name })}</small></span>`);
+    b.type = 'button'; b.dataset.k = C.key; b.onclick = () => { cur.color = C; render(); }; cc.append(b);
+  });
+  const wc = $('mc-woods'); wc.innerHTML = '';
+  ORDER.forEach((k) => {
+    const b = el('button', 'mc-chip', `<span class="sw" style="background-image:url(${WOODS[k].src})"></span><span>${WOODS[k].name}<small>${WOODS[k].en}</small></span>`);
+    b.type = 'button'; b.dataset.k = k; b.onclick = () => { cur.wood = k; render(); }; wc.append(b);
+  });
+  const tl = $('mc-tiles'); tl.innerHTML = '';
+  ORDER.forEach((k) => {
+    const b = el('button', 'mc-tile', `<canvas width="400" height="300" aria-hidden="true"></canvas><span class="nm"><span>${WOODS[k].name} <span class="en">${WOODS[k].en}</span></span><span class="mc-tag" hidden>${L.native}</span></span>`);
+    b.type = 'button'; b.dataset.k = k;
+    b.onclick = () => { cur.wood = k; render(); const r = matchMedia('(prefers-reduced-motion: reduce)').matches; $('mc-title').scrollIntoView({ behavior: r ? 'auto' : 'smooth', block: 'center' }); };
+    tl.append(b);
+  });
+  $('mc-labels').innerHTML = `<div class="mc-lab raw"><div class="n">0</div><div class="t">${L.raw}</div></div>` +
+    STEPS.map((s, i) => `<div class="mc-lab"><div class="n">${i + 1}</div><div class="t">${s}</div><div class="s">${i === 5 ? L.final : L.illus}</div></div>`).join('');
+}
+function drawPanel() {
+  const cv = $('mc-panel'), dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(cv.clientWidth * dpr), H = Math.round(W * (window.innerWidth <= 760 ? .75 : .46));
+  cv.width = W; cv.height = H; const x = cv.getContext('2d'), id = x.createImageData(W, H), src = woodAt(cur.wood, W, H);
+  const n = 7, gap = Math.round(2 * dpr);
+  for (let i = 0; i < n; i++) {
+    const x0 = Math.round(i * W / n), x1 = Math.round((i + 1) * W / n), w = x1 - x0, sub = { px: new Uint8ClampedArray(w * H * 4), D: new Float32Array(w * H) };
+    for (let y = 0; y < H; y++) { sub.px.set(src.px.subarray((y * W + x0) * 4, (y * W + x1) * 4), y * w * 4); sub.D.set(src.D.subarray(y * W + x0, y * W + x1), y * w); }
+    paintStep(id.data, W, x0, 0, w, H, sub, cur.color, i - 1);
+  }
+  x.putImageData(id, 0, 0); x.fillStyle = 'rgba(255,255,255,.7)'; for (let i = 1; i < n; i++) x.fillRect(Math.round(i * W / n) - gap / 2, 0, gap, H);
+}
+function drawTiles() {
+  document.querySelectorAll('#mc-tiles .mc-tile').forEach((b) => {
+    const k = b.dataset.k, cv = b.querySelector('canvas'), x = cv.getContext('2d'), id = x.createImageData(400, 300);
+    paintStep(id.data, 400, 0, 0, 400, 300, woodAt(k, 400, 300), cur.color, 5); x.putImageData(id, 0, 0);
+    b.setAttribute('aria-pressed', String(k === cur.wood)); b.querySelector('.mc-tag').hidden = k !== cur.color.native;
+    b.setAttribute('aria-label', fmt(L.tile, { c: cur.color.name, w: WOODS[k].name }));
+  });
+}
+function render() {
+  const C = cur.color, Wd = WOODS[cur.wood], nat = C.native === cur.wood;
+  document.querySelectorAll('#mc-colors .mc-chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === C.key)));
+  document.querySelectorAll('#mc-woods .mc-chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === cur.wood)));
+  $('mc-title').textContent = fmt(L.title, { c: C.name, w: Wd.name });
+  $('mc-sub').textContent = fmt(L.sub, { w: Wd.name });
+  $('mc-nativeTag').hidden = !nat;
+  $('mc-note').textContent = nat ? fmt(L.noteNative, { w: Wd.name }) : fmt(L.noteOther, { c: C.name, n: WOODS[C.native].name, w: Wd.name });
+  drawPanel(); drawTiles();
+}
+(async () => {
+  await Promise.all(ORDER.map(prepWood)); COLORS.forEach(refine); buildControls(); render();
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(drawPanel, 150); });
+  window.MC_READY = 1;
+})();
+</script>

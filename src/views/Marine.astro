@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { UI, type Lang } from '../i18n/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = UI[lang];
+
+const T = {
+  vi: {
+    title: 'Sơn bảo vệ kết cấu và tàu biển',
+    desc: 'Sơn epoxy bảo vệ kết cấu chống ăn mòn và sơn chống hà BiDiPaint cho vỏ tàu thép và tàu gỗ. Tư vấn hệ sơn theo vật liệu vỏ tàu và lịch lên đà.',
+    eyebrow: 'Kết cấu thép, vỏ tàu',
+    h1: 'Sơn bảo vệ kết cấu và chống hà cho vỏ tàu',
+    lead: 'Hai dòng sơn cho kết cấu tàu và công trình ven biển. Cho chúng tôi biết vật liệu vỏ tàu và lịch lên đà để được tư vấn hệ sơn.',
+    heroAlt: 'Ảnh minh họa tàu thép trong ụ khô đang được sơn',
+    prodEy: 'Sản phẩm',
+    prodH: 'Hai dòng sơn cho tàu và kết cấu',
+    products: [
+      ['Epoxy', 'Epoxy bảo vệ kết cấu', 'Chống ăn mòn cho kết cấu tàu và công trình.'],
+      ['Antifouling', 'Sơn chống hà', 'Hạn chế hà, rong và sinh vật biển bám vào vỏ tàu.'],
+    ],
+    drumAlt: 'Thùng sơn bảo vệ và sơn tàu biển BiDiPaint màu cam',
+    drumCap: 'Bao bì sơn bảo vệ và sơn tàu biển BiDiPaint.',
+    infoEy: 'Chuẩn bị tư vấn',
+    infoH: 'Thông tin giúp chúng tôi đề xuất đúng hệ sơn',
+    info: [
+      ['Vật liệu vỏ tàu', 'Thép, gỗ hay composite; tình trạng lớp sơn cũ.'],
+      ['Vùng hoạt động', 'Nước mặn, nước lợ hay nước ngọt; thời gian nằm bến.'],
+      ['Lịch lên đà', 'Ngày lên đà, thời gian có thể sơn và điều kiện thời tiết dự kiến.'],
+    ],
+    galAlt: 'Tàu cá sơn xanh và đỏ trên triền đà',
+    galCap: 'Tàu cá sơn xanh và đỏ trên triền đà.',
+    ctaH: 'Gửi lịch lên đà, nhận đề xuất hệ sơn',
+    ctaP: 'Cho chúng tôi biết loại tàu, vật liệu vỏ và vùng hoạt động. Bộ phận kỹ thuật sẽ gửi đề xuất hệ sơn.',
+    ctaAlt: 'Ảnh minh họa tàu cá gỗ trên triền đà, có thùng sơn BiDiPaint',
+  },
+  en: {
+    title: 'Protective and marine coatings',
+    desc: 'BiDiPaint anti-corrosion epoxy and antifouling coatings for steel and wooden hulls. System advice based on hull material and dry-docking schedule.',
+    eyebrow: 'Steel structures, ship hulls',
+    h1: 'Protective coatings and antifouling for ship hulls',
+    lead: 'Two coating lines for ship structures and coastal works. Tell us the hull material and dry-docking schedule to get the right system.',
+    heroAlt: 'Illustration of a steel ship in dry dock being painted',
+    prodEy: 'Products',
+    prodH: 'Two coating lines for ships and structures',
+    products: [
+      ['Epoxy', 'Protective epoxy', 'Corrosion protection for ship structures and civil works.'],
+      ['Antifouling', 'Antifouling coating', 'Reduces barnacles, algae and marine growth on the hull.'],
+    ],
+    drumAlt: 'Orange drum of BiDiPaint protective and marine coating',
+    drumCap: 'BiDiPaint protective and marine coating packaging.',
+    infoEy: 'Before we advise',
+    infoH: 'What helps us recommend the right system',
+    info: [
+      ['Hull material', 'Steel, wood or composite; condition of the existing coating.'],
+      ['Operating waters', 'Salt, brackish or fresh water; time spent at berth.'],
+      ['Dry-docking schedule', 'Docking date, painting window and expected weather.'],
+    ],
+    galAlt: 'Fishing boat painted blue and red on a slipway',
+    galCap: 'Fishing boat in blue and red on a slipway.',
+    ctaH: 'Send your docking schedule, get a coating proposal',
+    ctaP: 'Tell us the vessel type, hull material and operating waters. Our technical team will send a system proposal.',
+    ctaAlt: 'Illustration of a wooden fishing boat on a slipway with a BiDiPaint drum',
+  },
+}[lang];
+---
+<Base lang={lang} route="marine" title={T.title} description={T.desc}>
+  <PageHero lang={lang} eyebrow={T.eyebrow} title={T.h1} lead={T.lead} image="ai/tau-thep.png" imageAlt={T.heroAlt} crumbs={[{ label: u.nav.marine }]} />
+
+  <section class="section" aria-labelledby="prod-h">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">{T.prodEy}</p>
+        <h2 id="prod-h" class="mt-lg">{T.prodH}</h2>
+        <ul class="product-grid mt-xl" role="list" style="grid-template-columns:1fr">
+          {T.products.map(([tag, h, p]) => <li class="product"><span class="product__tag">{tag}</span><h3>{h}</h3><p>{p}</p></li>)}
+        </ul>
+      </div>
+      <figure class="figure"><Img src="img/son-tau.jpg" alt={T.drumAlt} sizes="(min-width: 900px) 45vw, 100vw" /><figcaption class="caption">{T.drumCap}</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section section--deep on-deep" aria-labelledby="info-h">
+    <div class="container split split--wide-media">
+      <figure class="figure"><Img src="img/tau.jpg" alt={T.galAlt} sizes="(min-width: 900px) 55vw, 100vw" /><figcaption class="caption" style="color:var(--on-deep-muted)">{T.galCap}</figcaption></figure>
+      <div>
+        <p class="eyebrow">{T.infoEy}</p>
+        <h2 id="info-h" class="mt-lg">{T.infoH}</h2>
+        <ol class="steps mt-xl" role="list">
+          {T.info.map(([h, p]) => <li class="step"><div class="step__n" style="margin-top:0"><h3>{h}</h3></div><p>{p}</p></li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} title={T.ctaH} text={T.ctaP} image="ai/tau-ca-go.png" imageAlt={T.ctaAlt} />
+</Base>

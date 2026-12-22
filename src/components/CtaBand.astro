@@ -1,0 +1,22 @@
+---
+import Img from './Img.astro';
+import { UI, CONTACT, type Lang } from '../i18n/site';
+interface Props { lang: Lang; title: string; text: string; image: string; imageAlt: string }
+const { lang, title, text, image, imageAlt } = Astro.props;
+const t = UI[lang];
+---
+<section class="section">
+  <div class="container">
+    <div class="cta">
+      <div class="cta__media"><Img src={image} alt={imageAlt} sizes="(min-width: 900px) 45vw, 100vw" /></div>
+      <div class="cta__body">
+        <h2>{title}</h2>
+        <p>{text}</p>
+        <div class="actions">
+          <a class="btn btn--primary" href={CONTACT.hotlineHref}>{t.callTech} {CONTACT.hotline}</a>
+          <a class="btn btn--secondary" href={CONTACT.zalo} rel="noopener">{t.chatZalo}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

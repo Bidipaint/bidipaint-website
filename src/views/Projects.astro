@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { href, UI, type Lang } from '../i18n/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = UI[lang];
+
+const T = {
+  vi: {
+    title: 'Dự án',
+    desc: 'Dự án sơn gỗ nội thất BiDiPaint: quy trình làm thẻ mẫu, tấm mẫu công đoạn và bám chuyền sản xuất cùng nhà máy đối tác.',
+    eyebrow: 'Hơn 1000 dự án đã thực hiện',
+    h1: 'Dự án cùng nhà máy nội thất đối tác',
+    lead: 'Mỗi dự án bắt đầu bằng một thẻ mẫu được duyệt và kết thúc khi lô hàng khớp thẻ mẫu. Dưới đây là dự án đã được phép công bố quy trình.',
+    featEy: 'Dự án tiêu biểu',
+    featH: 'Dự án thực tế màu Walnut được triển khai',
+    featP: 'Sáu bước từ thẻ mẫu trình duyệt đến nghiệm thu và đóng gói, kèm hình ảnh thực tế tại nhà máy đối tác.',
+    featCta: 'Xem quy trình dự án',
+    featAlt: 'Lô tủ đầu giường màu óc chó đã hoàn thiện trong kho',
+    facts: [['Màu', 'Walnut (óc chó)'], ['Hạng mục', 'Nội thất gỗ'], ['Công việc', 'Thẻ mẫu, tấm mẫu công đoạn, bám chuyền']],
+    workEy: 'Tại nhà máy đối tác',
+    workH: 'Kỹ sư BiDiPaint trên chuyền sơn',
+    workP: 'Hình ảnh kỹ sư làm mẫu, kiểm tra bề mặt và đối chiếu màu tại nhà máy đối tác.',
+    work: [
+      ['img/kythuat-phun.jpg', 'Kỹ sư BiDiPaint phun mẫu khung tủ tại xưởng', 'Phun mẫu khung tủ tại xưởng.'],
+      ['img/kythuat-tru-che.jpg', 'Kỹ sư BiDiPaint kiểm tra bề mặt sơn trên trụ gỗ sọc', 'Kiểm tra bề mặt sơn trên trụ gỗ sọc.'],
+      ['img/art-mau.jpg', 'Thẻ mẫu được giữ sát mặt tủ ngăn kéo để so màu', 'So màu thẻ mẫu sát mặt tủ.'],
+      ['img/hero-trangxam.jpg', 'Tủ mặt sọc màu trắng xám, thẻ mẫu tựa vào mặt trước', 'Đối chiếu thẻ mẫu màu trắng xám.'],
+      ['img/hero-naudam.jpg', 'Bàn tròn màu nâu xám còn rõ vân gỗ, thẻ mẫu đặt trên mặt bàn', 'Màu nâu xám giữ rõ vân gỗ.'],
+      ['img/hero-den.jpg', 'Tủ mặt sọc sơn đen, thẻ mẫu tựa vào mặt trước', 'Đối chiếu thẻ mẫu màu đen.'],
+    ],
+    ctaH: 'Bắt đầu dự án bằng một thẻ mẫu',
+    ctaP: 'Gửi cho chúng tôi mẫu màu hoặc hình ảnh sản phẩm, kèm loại gỗ bạn đang dùng.',
+    ctaAlt: 'Hai thẻ mẫu màu óc chó, một mặt sọc và một mặt phẳng',
+  },
+  en: {
+    title: 'Projects',
+    desc: 'BiDiPaint wood furniture projects: sample panels, step panels and on-line production support with partner factories.',
+    eyebrow: 'More than 1000 projects delivered',
+    h1: 'Projects with partner furniture factories',
+    lead: 'Every project starts with an approved sample panel and ends when the shipment matches it. Below is a project whose process we are permitted to publish.',
+    featEy: 'Featured project',
+    featH: 'A real walnut colour project, delivered in production',
+    featP: 'Six steps from the approval sample panel to final inspection and packing, with photos taken at the partner factory.',
+    featCta: 'View the project process',
+    featAlt: 'Batch of finished walnut bedside cabinets in the warehouse',
+    facts: [['Colour', 'Walnut'], ['Category', 'Wood furniture'], ['Scope', 'Sample panels, step panels, on-line support']],
+    workEy: 'At partner factories',
+    workH: 'BiDiPaint engineers on the finishing line',
+    workP: 'Our engineers making samples, checking surfaces and matching colours at partner factories.',
+    work: [
+      ['img/kythuat-phun.jpg', 'BiDiPaint engineer spraying a cabinet frame sample in the workshop', 'Spraying a cabinet frame sample.'],
+      ['img/kythuat-tru-che.jpg', 'BiDiPaint engineer checking the coated surface of a fluted wooden post', 'Checking the finish on a fluted post.'],
+      ['img/art-mau.jpg', 'Sample panel held against a chest of drawers to compare colour', 'Comparing the sample panel against a drawer front.'],
+      ['img/hero-trangxam.jpg', 'Grey-white fluted cabinet with a sample panel leaning on the front', 'Checking a grey-white sample panel.'],
+      ['img/hero-naudam.jpg', 'Round grey-brown table with visible grain and a sample panel on top', 'Grey-brown with the grain still visible.'],
+      ['img/hero-den.jpg', 'Black fluted cabinet with a sample panel leaning on the front', 'Checking a black sample panel.'],
+    ],
+    ctaH: 'Start your project with a sample panel',
+    ctaP: 'Send us a colour sample or product photo, with the wood species you use.',
+    ctaAlt: 'Two walnut-colour sample panels, one fluted and one flat',
+  },
+}[lang];
+---
+<Base lang={lang} route="projects" title={T.title} description={T.desc}>
+  <PageHero lang={lang} eyebrow={T.eyebrow} title={T.h1} lead={T.lead} crumbs={[{ label: u.nav.projects }]} />
+
+  <section class="section" aria-labelledby="feat-h">
+    <div class="container split split--wide-media">
+      <a class="card-media" href={href('art09', lang)} style="aspect-ratio:5/4" aria-labelledby="feat-h">
+        <Img src="img/art-hoanthien.jpg" alt={T.featAlt} sizes="(min-width: 900px) 55vw, 100vw" />
+        <div class="card-media__body"><span class="eyebrow">{T.featEy}</span><span class="card-media__more" style="display:flex;width:max-content">{T.featCta}</span></div>
+      </a>
+      <div>
+        <p class="eyebrow">{T.featEy}</p>
+        <h2 id="feat-h" class="mt-lg">{T.featH}</h2>
+        <p class="lead mt-lg">{T.featP}</p>
+        <dl class="mt-xl" style="display:grid;gap:12px">
+          {T.facts.map(([k, v]) => <div style="display:grid;grid-template-columns:120px 1fr;gap:16px;border-top:1px solid var(--line);padding-top:12px"><dt class="caption">{k}</dt><dd style="font-weight:600">{v}</dd></div>)}
+        </dl>
+        <div class="actions"><a class="btn btn--primary" href={href('art09', lang)}>{T.featCta}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="work-h">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">{T.workEy}</p><h2 id="work-h">{T.workH}</h2><p>{T.workP}</p></div>
+      <div class="gallery">
+        {T.work.map(([src, alt, cap]) => <figure><Img src={src} alt={alt} sizes="(min-width: 1000px) 33vw, (min-width: 600px) 50vw, 100vw" widths={[480, 800]} /><figcaption class="caption">{cap}</figcaption></figure>)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} title={T.ctaH} text={T.ctaP} image="img/art-the.jpg" imageAlt={T.ctaAlt} />
+</Base>

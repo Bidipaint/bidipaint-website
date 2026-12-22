@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { href, UI, type Lang } from '../i18n/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = UI[lang];
+
+const T = {
+  vi: {
+    title: 'Dự án thực tế màu Walnut được triển khai',
+    desc: 'Quy trình BiDiPaint thực hiện màu Walnut cùng nhà máy nội thất đối tác: thẻ mẫu, tấm mẫu công đoạn, sản phẩm mẫu, sản xuất hàng loạt và nghiệm thu.',
+    eyebrow: 'Dự án · Nội thất gỗ',
+    h1: 'Dự án thực tế màu Walnut được triển khai',
+    lead: 'Màu óc chó trên sản phẩm nội thất, thực hiện cùng một nhà máy đối tác. Đây là cách chúng tôi đưa một màu từ phòng mẫu ra chuyền sản xuất.',
+    steps: [
+      ['img/art-the.jpg', 'Hai thẻ mẫu màu óc chó, một mặt sọc và một mặt phẳng', 'Làm thẻ mẫu trình duyệt', 'Chúng tôi lên màu trên thẻ gỗ, gồm cả mặt phẳng và mặt sọc, để khách hàng xem trước màu và bề mặt.'],
+      ['img/art-do.jpg', 'Thiết bị đo cầm tay đặt trên thẻ mẫu gỗ óc chó', 'Khách hàng duyệt thẻ mẫu', 'Bề mặt thẻ mẫu được đo bằng thiết bị cầm tay. Thẻ đã duyệt trở thành căn cứ cho các bước sau.'],
+      ['img/art-panel.jpg', 'Hai tấm mẫu công đoạn để lộ từng lớp sơn, thẻ mẫu đặt phía trước', 'Làm tấm mẫu công đoạn', 'Mỗi lớp sơn được che lại một phần. Quản đốc nhà máy nhìn vào tấm mẫu để duyệt quy trình sản xuất.'],
+      ['img/art-mau.jpg', 'Thẻ mẫu được giữ sát mặt tủ ngăn kéo để so màu', 'Sơn sản phẩm mẫu', 'Quy trình được thử trên sản phẩm thật. Thẻ mẫu đặt sát bề mặt để kiểm tra trước khi chạy đại trà.'],
+      ['img/art-doichieu.jpg', 'Thẻ mẫu ghi QC đặt cạnh sản phẩm trên băng chuyền', 'Sản xuất hàng loạt trên chuyền', 'Kỹ sư BiDiPaint bám chuyền cùng nhà máy và đối chiếu thẻ mẫu trong quá trình sơn.'],
+      ['img/art-hoanthien.jpg', 'Lô tủ đầu giường màu óc chó đã hoàn thiện trong kho', 'Nghiệm thu và đóng gói', 'Sản phẩm hoàn thiện được so lại với thẻ mẫu trước khi đóng gói.'],
+    ],
+    stepLbl: 'Bước',
+    crumb: 'Màu Walnut',
+    back: 'Xem tất cả dự án',
+    ctaH: 'Bắt đầu bằng một thẻ mẫu',
+    ctaP: 'Gửi cho chúng tôi mẫu màu hoặc hình ảnh sản phẩm, kèm loại gỗ bạn đang dùng.',
+    ctaAlt: 'Tủ ngăn kéo màu óc chó nâu đỏ, hai thẻ mẫu dựng dưới chân tủ để đối chiếu',
+  },
+  en: {
+    title: 'Walnut colour project',
+    desc: 'How BiDiPaint delivered a walnut colour with a partner furniture factory: sample panels, step panels, pilot pieces, mass production and final inspection.',
+    eyebrow: 'Project · Wood furniture',
+    h1: 'A real walnut colour project, delivered in production',
+    lead: 'A walnut colour on furniture, delivered with a partner factory. This is how we take a colour from the sample room to the production line.',
+    steps: [
+      ['img/art-the.jpg', 'Two walnut-colour sample panels, one fluted and one flat', 'Sample panels for approval', 'We develop the colour on wood panels, flat and fluted, so the customer can see colour and surface in advance.'],
+      ['img/art-do.jpg', 'Handheld meter placed on a walnut sample panel', 'Customer approves the panel', 'The panel surface is measured with a handheld meter. The approved panel becomes the reference for every later step.'],
+      ['img/art-panel.jpg', 'Two step panels revealing each coat, with a sample panel in front', 'Step panels', 'Each coat is partly masked. The factory’s production manager uses the step panel to approve the process.'],
+      ['img/art-mau.jpg', 'Sample panel held against a chest of drawers to compare colour', 'Pilot pieces', 'The process is tested on real products. The sample panel is held against the surface before mass production starts.'],
+      ['img/art-doichieu.jpg', 'Sample panel marked QC next to a product on the conveyor', 'Mass production on the line', 'BiDiPaint engineers stay on the line with the factory and check against the sample panel while spraying.'],
+      ['img/art-hoanthien.jpg', 'Batch of finished walnut bedside cabinets in the warehouse', 'Final inspection and packing', 'Finished products are compared with the sample panel again before packing.'],
+    ],
+    stepLbl: 'Step',
+    crumb: 'Walnut colour',
+    back: 'See all projects',
+    ctaH: 'Start with a sample panel',
+    ctaP: 'Send us a colour sample or product photo, with the wood species you use.',
+    ctaAlt: 'Red-brown walnut chest of drawers with two sample panels at its base for comparison',
+  },
+}[lang];
+---
+<Base lang={lang} route="art09" title={T.title} description={T.desc} theme="wood">
+  <PageHero lang={lang} eyebrow={T.eyebrow} title={T.h1} lead={T.lead} image="img/step-panel.jpg" imageAlt="" crumbs={[{ label: u.nav.projects, href: href('projects', lang) }, { label: T.crumb }]} />
+
+  <section class="section" aria-label={T.h1}>
+    <div class="container">
+      <ol class="timeline" role="list">
+        {T.steps.map(([src, alt, h, p], i) => (
+          <li>
+            <div><span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h2><span class="visually-hidden">{T.stepLbl} {i + 1}: </span>{h}</h2><p>{p}</p></div>
+            <Img src={src} alt={alt} sizes="(min-width: 900px) 55vw, 100vw" />
+          </li>
+        ))}
+      </ol>
+      <p class="mt-2xl"><a class="link-more" href={href('projects', lang)}>{T.back}</a></p>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} title={T.ctaH} text={T.ctaP} image="img/hero-ocho.jpg" imageAlt={T.ctaAlt} />
+</Base>
