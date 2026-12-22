@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://bidipaint.vn/sitemap-index.xml
+Sitemap: https://exopaint.com.vn/sitemap-index.xml

@@ -22,7 +22,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://bidipaint.vn' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://exopaint.com.vn' }}
       - name: Tải lên Hostinger qua FTP
         if: ${{ env.FTP_SERVER != '' }}
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

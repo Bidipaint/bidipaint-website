@@ -64,7 +64,22 @@ const org = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Exo+2:wght@600;700&display=swap" />
-    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+    {/* Bật chuyển trang mượt ngay trong <head> (không chờ file CSS tải về), để trang mới luôn nhận hiệu ứng */}
+    <style is:inline>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');
+      /* Chuyển trang mượt: khi trình duyệt tự bỏ hiệu ứng (tab bị ẩn, tải lại giữa chừng, bấm liên tiếp),
+         các promise của ViewTransition bị từ chối. Bắt lại để không báo lỗi ra console; trang vẫn chuyển bình thường. */
+      (function () {
+        var quiet = function (e) {
+          var t = e.viewTransition;
+          if (!t) return;
+          var noop = function () {};
+          ['ready', 'finished', 'updateCallbackDone'].forEach(function (k) { if (t[k]) t[k].catch(noop); });
+          if (document.visibilityState === 'hidden') t.skipTransition();
+        };
+        addEventListener('pageswap', quiet);
+        addEventListener('pagereveal', quiet);
+      })();</script>
     {route === 'home' && <script type="application/ld+json" set:html={JSON.stringify(org)} />}
   </head>
   <body>

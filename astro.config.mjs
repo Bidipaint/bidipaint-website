@@ -2,8 +2,8 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Đổi SITE_URL thành tên miền thật trước khi build (ví dụ https://bidipaint.vn).
-const SITE_URL = process.env.SITE_URL || 'https://bidipaint.vn';
+// Tên miền chính thức. Có thể ghi đè bằng biến môi trường SITE_URL khi build.
+const SITE_URL = process.env.SITE_URL || 'https://exopaint.com.vn';
 
 export default defineConfig({
   site: SITE_URL,

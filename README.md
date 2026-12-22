@@ -20,9 +20,9 @@ Thư mục chính:
 - `src/views/`: nội dung từng trang. Mỗi file chứa cả chữ tiếng Việt (`vi`) và tiếng Anh (`en`). Muốn sửa chữ thì sửa ở đây.
 - `src/i18n/site.ts`: đường dẫn, menu, thông tin liên hệ (điện thoại, Zalo, email, địa chỉ).
 - `src/styles/global.css`: màu, chữ, khoảng cách lấy từ BiDiPaint Design System.
-- `src/assets/img/`: ảnh thật tại nhà máy. `src/assets/ai/`: ảnh nền AI, chỉ dùng cho hero và banner. Khi build, ảnh tự nén sang WebP.
+- `src/assets/img/`: ảnh thật tại nhà máy. `src/assets/ai/`: ảnh AI (ảnh nền, banner, ảnh phòng thí nghiệm và 4 ảnh mục Nhà máy ở trang Năng lực). Mọi ảnh AI phải có chữ mô tả bắt đầu bằng "Ảnh minh họa" (tiếng Anh: "Illustration"). Ảnh thật gốc vẫn giữ trong `src/assets/img/`. Khi build, ảnh tự nén sang WebP.
 - `public/go-moc/`: 4 ảnh gỗ mộc của bảng màu chuẩn. Thay ảnh cùng tên thì màu tự hiệu chỉnh theo ảnh mới.
-- `public/video/art-09.mp4`: video dự án màu Walnut. Hiện trang không dùng video này. Khi build, file vẫn được chép vào `dist/` (23,8 MB), nên bạn không cần tải nó lên Hostinger.
+- Video dự án màu Walnut (`art-09.mp4`, 23,8 MB) không dùng trên trang, nên đã chuyển vào `anh-goc/video/` (không đưa lên GitHub). Muốn dùng lại thì chép vào `public/video/`.
 
 ## Chạy trên máy
 
@@ -99,7 +99,7 @@ Chạy `npm run dev` trước khi sửa. Mỗi lần bạn lưu file, trang ở 
 | Màu vàng, màu navy | `src/styles/global.css` | `--accent` (dòng 13) và `--deep` (dòng 15). Màu nâu của các trang gỗ là `--deep` ở dòng 31. |
 | Cỡ chữ tiêu đề lớn | `src/styles/global.css` | Dòng 88: `clamp(34px, 5vw, 56px)`, tức nhỏ nhất 34 px và lớn nhất 56 px |
 | Góc cắt chéo của hero | `src/styles/global.css` | Dòng 214 (trang chủ) và dòng 236 (trang con). Xóa dòng `clip-path` thì hero thành khung vuông. |
-| Số liệu 2016 / 200+ / 100 / 1000+ | `src/components/StatBand.astro` | Danh sách số và nhãn, kèm dòng ghi nguồn |
+| Số liệu 2016 / 200+ / 100+ / 1000+ | `src/components/StatBand.astro` | Danh sách số và nhãn, kèm dòng ghi nguồn |
 | Đổi một ảnh | `src/assets/img/` | Chép ảnh mới đè lên **cùng tên file**. Muốn dùng ảnh tên khác thì sửa đường dẫn `img/…jpg` trong file trang. |
 | Chữ mô tả ảnh (alt) | `src/views/<Trang>.astro` | Chuỗi đứng ngay sau đường dẫn ảnh |
 | Màu trong bảng Màu chuẩn | `src/views/Colors.astro` | Danh sách `COLORS`: `final` là mã màu đo từ tấm mẫu thật |
@@ -123,7 +123,7 @@ Mẹo: trong chữ tiếng Việt, nếu cần dấu nháy đơn thì gõ `’` 
 
 ## Việc cần chốt trước khi đưa lên
 
-- Tên miền chính thức: thay `https://bidipaint.vn` trong `astro.config.mjs` và `public/robots.txt`.
+- Tên miền chính thức: `https://exopaint.com.vn` (đặt trong `astro.config.mjs`, `public/robots.txt` và `.github/workflows/deploy.yml`). Đổi tên miền thì sửa cả ba nơi.
 - Tên pháp nhân tiếng Anh: trang đang dùng tạm "EXO Paint Vietnam Co., Ltd.", sửa trong `src/i18n/site.ts`.
 - Zalo: nút Zalo trỏ tới `zalo.me/0941479879` (số hotline). Đổi trong `src/i18n/site.ts` nếu dùng số hoặc Zalo OA khác.
 - Bản dịch tiếng Anh: cần người duyệt trước khi đưa lên.
