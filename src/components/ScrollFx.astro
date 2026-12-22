@@ -1,0 +1,102 @@
+---
+// Hiệu ứng cuộn trang: nội dung hiện dần khi cuộn tới, số liệu đếm lên,
+// thanh menu đổi trạng thái và thanh tiến độ đọc. Tắt hẳn khi người xem
+// bật "giảm chuyển động" trong hệ điều hành. Nếu script không chạy,
+// trang vẫn hiển thị đầy đủ (chỉ ẩn những phần script đã gắn nhãn).
+---
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  const header = document.querySelector<HTMLElement>('.site-header');
+
+  // 1. Thanh menu: viền đậm hơn khi đã cuộn, thanh tiến độ đọc màu vàng
+  if (header) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY;
+      header.classList.toggle('is-scrolled', y > 8);
+      const max = root.scrollHeight - window.innerHeight;
+      header.style.setProperty('--progress', max > 0 ? String(Math.min(1, y / max)) : '0');
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update, { passive: true });
+    update();
+  }
+
+  if (!reduce && 'IntersectionObserver' in window) {
+    root.classList.add('motion');
+
+    // 2. Hiện dần khi cuộn tới (không áp cho phần đầu trang, phần đầu trang có hiệu ứng riêng)
+    const SEL = [
+      'main .section-head', 'main .split > *', 'main .gallery > figure', 'main .card-media',
+      'main .timeline > li', 'main .steps > *', 'main .stats > .stat', 'main .proofs > *',
+      'main .certs > *', 'main .product', 'main .cta', 'main .figure', 'main .table-wrap',
+      'main .ticks', 'main .layers', 'main .mc',
+    ].join(',');
+    const picked = new Set<Element>();
+    document.querySelectorAll(SEL).forEach((el) => {
+      if (el.closest('.hero, .page-hero')) return;
+      picked.add(el);
+    });
+    // bỏ phần tử nằm trong một phần tử đã chọn, tránh hiệu ứng chồng hiệu ứng
+    const targets = [...picked].filter((el) => {
+      for (let p = el.parentElement; p; p = p.parentElement) if (picked.has(p)) return false;
+      return true;
+    });
+
+    const vh = window.innerHeight;
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+
+    targets.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      // đang nằm trong màn hình lúc tải trang: giữ nguyên, không nháy
+      if (r.top < vh && r.bottom > 0) return;
+      // các phần tử cùng hàng hiện lần lượt, mỗi phần tử chậm hơn 90 ms
+      const sibs = el.parentElement ? [...el.parentElement.children].filter((c) => targets.includes(c)) : [];
+      const i = Math.max(0, sibs.indexOf(el));
+      (el as HTMLElement).style.setProperty('--d', `${Math.min(i, 4) * 90}ms`);
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+
+    // 3. Số liệu đếm lên (bỏ qua năm như 2016)
+    const nums = document.querySelectorAll<HTMLElement>('.stats dd');
+    const count = (dd: HTMLElement) => {
+      const m = dd.textContent!.trim().match(/^(\d+)(\D*)$/);
+      if (!m) return;
+      const end = Number(m[1]);
+      if (end >= 1900 && end <= 2100) return;
+      const suffix = m[2];
+      const shown = document.createElement('span');
+      shown.setAttribute('aria-hidden', 'true');
+      const real = document.createElement('span');
+      real.className = 'visually-hidden';
+      real.textContent = dd.textContent!.trim();
+      dd.textContent = '';
+      dd.append(shown, real);
+      const t0 = performance.now(), dur = 1400;
+      const step = (t: number) => {
+        const k = Math.min(1, (t - t0) / dur);
+        const eased = 1 - Math.pow(1 - k, 3);
+        shown.textContent = Math.round(end * eased) + (k === 1 ? suffix : '');
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const nio = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        count(e.target as HTMLElement);
+        nio.unobserve(e.target);
+      }
+    }, { threshold: 0.6 });
+    nums.forEach((n) => nio.observe(n));
+  }
+</script>

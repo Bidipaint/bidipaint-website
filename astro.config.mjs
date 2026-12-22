@@ -20,4 +20,6 @@ export default defineConfig({
     }),
   ],
   image: { responsiveStyles: false },
+  // Tải trước trang khi rê chuột hoặc chạm vào liên kết, để chuyển trang nhanh hơn
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 });
