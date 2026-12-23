@@ -21,7 +21,7 @@ export const CONTACT = {
   hotline: '0941.479.879',
   hotlineHref: 'tel:0941479879',
   zalo: 'https://zalo.me/0941479879',
-  email: 'CSKH.marketing@exopaint.com.vn',
+  email: 'CSKH.marketing@bidipaint.com',
 };
 
 export const UI = {

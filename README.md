@@ -123,7 +123,7 @@ Mẹo: trong chữ tiếng Việt, nếu cần dấu nháy đơn thì gõ `’` 
 
 ## Việc cần chốt trước khi đưa lên
 
-- Tên miền chính thức: `https://exopaint.com.vn` (đặt trong `astro.config.mjs`, `public/robots.txt` và `.github/workflows/deploy.yml`). Đổi tên miền thì sửa cả ba nơi.
+- Tên miền chính thức: `https://bidipaint.com` (đặt trong `astro.config.mjs`, `public/robots.txt` và `.github/workflows/deploy.yml`). Đổi tên miền thì sửa cả ba nơi.
 - Tên pháp nhân tiếng Anh: trang đang dùng tạm "EXO Paint Vietnam Co., Ltd.", sửa trong `src/i18n/site.ts`.
 - Zalo: nút Zalo trỏ tới `zalo.me/0941479879` (số hotline). Đổi trong `src/i18n/site.ts` nếu dùng số hoặc Zalo OA khác.
 - Bản dịch tiếng Anh: cần người duyệt trước khi đưa lên.
